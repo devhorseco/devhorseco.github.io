@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Las Orquídeas · Asistente de WhatsApp (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#123036;--muted:#5b7479;--line:#dde9ea;--bg:#f2f8f7;--card:#fff;--sea:#0f7d7e;--sea2:#20a6a0;--orq:#c04f9b;--orq2:#e07ac0;--sun:#f4b23f;--ok:#1f9d6b;--wa:#075e54;--sh:0 18px 38px -24px rgba(10,70,75,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden;padding-bottom:24px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit;color:inherit}
+.demobar{background:#0b2a2e;color:#cdeeed;font-size:11.5px;padding:7px 14px;text-align:center;line-height:1.35}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0}
+header svg{width:44px;height:44px;flex:none}
+header b{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;display:block;line-height:1}
+header small{color:var(--muted);font-size:12px}
+.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.grid>*{min-width:0}
+@media(min-width:940px){.grid{grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"a b" "c b";align-items:start}.ga{grid-area:a}.gb{grid-area:b;position:sticky;top:14px}.gc{grid-area:c}}
+.eb{display:inline-block;font-size:12px;font-weight:800;color:var(--orq);background:#f9e4f2;padding:5px 11px;border-radius:999px}
+h1{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(32px,6vw,50px);line-height:1.02;margin:12px 0 10px}
+h1 em{font-style:normal;color:var(--sea)}
+.lead{color:var(--muted);font-size:15.5px;max-width:580px}
+.qs{display:grid;gap:10px;margin:18px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.qs div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.qs b{display:block;color:var(--ink);font-size:14.5px}
+.qs i{font-style:normal;font-size:20px}
+.tries{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.tries button{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600}
+.tries button:hover{border-color:var(--sea2)}
+.lbl{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:18px;margin-bottom:16px}
+.card h3{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:21px;line-height:1.1}
+.card .s{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.kp div{background:#f3faf9;border:1px solid var(--line);border-radius:14px;padding:9px;text-align:center}
+.kp b{display:block;font-size:21px;font-family:"Baloo 2",sans-serif}.kp small{font-size:11px;color:var(--muted)}
+.lq{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;font-size:13px}
+.lq.nw{background:#fdf2f9;border-color:var(--orq2);box-shadow:0 0 0 3px #f9e4f2}
+.lq .ic{width:38px;height:38px;border-radius:12px;background:#e2f4f2;display:grid;place-items:center;font-size:19px;flex:none}
+.lq .m{flex:1;min-width:0}.lq .m small{display:block;color:var(--muted);font-size:11.8px}
+.lq .go{flex:none;font-size:12px;font-weight:800;padding:8px 10px;border-radius:10px;background:var(--sea);color:#fff}
+.lq .go.done{background:#e3f4ec;color:var(--ok)}
+.tg{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase;background:#edf2f2;color:#6c8084;margin-left:4px;vertical-align:1px}
+.tg.n{background:var(--orq);color:#fff}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:12.5px;padding:5px 0}
+.bar .tr{height:10px;border-radius:5px;background:#e8f1f1;overflow:hidden}.bar i{display:block;height:100%;background:var(--sea2)}
+.bar b{text-align:right}
+/* phone */
+.phone{background:#fff;border-radius:30px;box-shadow:0 30px 60px -28px rgba(10,50,55,.55);border:8px solid #17292c;overflow:hidden;max-width:400px;margin:0 auto}
+.wah{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;background:var(--wa)}
+.wah .av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.wah .av svg{width:30px;height:30px}
+.wah b{display:block;font-size:14.5px}.wah small{font-size:11px;opacity:.85}
+.ms{height:450px;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:7px;background:#ece5dd;scroll-behavior:smooth}
+.bm{max-width:86%;padding:8px 11px 6px;border-radius:14px;font-size:13.4px;white-space:pre-wrap;word-wrap:break-word;animation:in .3s;flex:none;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.bm.bot{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.bm.team{align-self:flex-start;background:#fff8e6;border-top-left-radius:4px}
+.bm.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:4px}
+.bm .tm{display:block;text-align:right;font-size:10.5px;color:#7a8a8f;margin-top:2px}
+.who{display:block;font-size:11.5px;font-weight:800;color:#b07a00;margin-bottom:2px}
+.dsep{align-self:center;font-size:10.5px;font-weight:800;color:#6d7b7e;background:rgba(255,255,255,.88);padding:3px 9px;border-radius:8px;text-transform:uppercase;flex:none}
+.hand{align-self:center;font-size:11.5px;font-weight:700;color:#7a5a00;background:#fff3cf;padding:5px 10px;border-radius:10px;flex:none}
+.typ{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:4px;flex:none}
+.typ i{width:6px;height:6px;border-radius:50%;background:#9aa;animation:bl 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{transform:translateY(-4px);opacity:.5}}
+.loc{display:block;margin-top:6px;border-radius:10px;overflow:hidden;border:1px solid #e3e3e3;white-space:normal}
+.loc svg{display:block;width:100%;height:110px}
+.loc span{display:block;padding:7px 9px;font-size:12px;background:#f7f7f7}
+.loc span b{display:block;font-size:12.5px}
+.cat{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;align-self:stretch;flex:none;scroll-snap-type:x mandatory}
+.pc{flex:none;width:136px;background:#fff;border-radius:14px;overflow:hidden;scroll-snap-align:start;font-size:12.5px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.pc .im{height:74px;display:grid;place-items:center;font-size:36px;background:#e7f5f3}
+.pc .bd{padding:7px 9px}
+.pc b{display:block;font-size:12.8px;line-height:1.2}
+.pc .pr{font-weight:800;color:var(--sea);font-size:14px}
+.fc{display:block;margin-top:6px;background:#f4faf9;border:1px solid #d6ebe9;border-radius:10px;padding:8px 10px;white-space:normal;font-size:12.5px}
+.fc .tt{font-size:10.5px;font-weight:800;color:var(--sea);text-transform:uppercase;margin-bottom:4px}
+.fc .r{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.fc .r span{color:#6b7d80}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:1px solid #eee;background:#fafafa;min-height:48px}
+.qr button{border:1.5px solid var(--sea2);color:var(--sea);background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.inp{display:flex;gap:6px;padding:8px 10px;background:#f0f0f0}
+.inp input{flex:1;border:0;border-radius:999px;padding:10px 14px;background:#fff;min-width:0}
+.inp input:focus{outline:2px solid var(--sea2)}
+.inp button{width:40px;height:40px;border-radius:50%;background:var(--wa);color:#fff;font-weight:800;flex:none}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:26px 16px 0;max-width:800px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="demobar">Demo de DevHorse para Restaurante Flotante Las Orquídeas · Lancha, horario, precios y tours tal como nos los compartieron · Clientes, reservas y conversaciones del equipo son de ejemplo · El asistente responde en modo demo</div>
+<div class="wrap">
+<header>
+  <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0f7d7e"/><path d="M8 30 q7 -4 14 0 t14 0" stroke="#9fe0dc" stroke-width="2.4" fill="none" stroke-linecap="round"/><g fill="#e07ac0"><ellipse cx="22" cy="13" rx="4" ry="6"/><ellipse cx="15.5" cy="18" rx="6" ry="3.6" transform="rotate(-20 15.5 18)"/><ellipse cx="28.5" cy="18" rx="6" ry="3.6" transform="rotate(20 28.5 18)"/></g><circle cx="22" cy="19" r="3" fill="#f4b23f"/></svg>
+  <div><b>Las Orquídeas</b><small>Restaurante flotante · Puerto El Triunfo, Usulután</small></div>
+</header>
+<div class="grid">
+  <div class="ga">
+    <span class="eb">💬 Así sería su asistente en WhatsApp</span>
+    <h1>“¿Cómo llego a la lancha?” <em>Respondido al instante.</em></h1>
+    <p class="lead">El asistente responde lo que más preguntan sus clientes: la lancha gratis desde la Terminal Turística del Malecón, el horario, el menú y los tours. Y cuando el cliente avisa que ya llegó, a su equipo le llega el aviso con cuántas personas son, para coordinar el cruce en el momento.</p>
+    <div class="qs">
+      <div><i>🚤</i><b>Lancha gratis</b>Dónde sale, cómo funciona y que avisen al llegar.</div>
+      <div><i>📍</i><b>“Ya llegué”</b>Su equipo recibe el aviso con nombre y personas.</div>
+      <div><i>🍤</i><b>Menú y tours</b>Precios, horario y reservas para grupos.</div>
+    </div>
+    <div class="lbl">Pruebe como cliente</div>
+    <div class="tries" id="tries"></div>
+  </div>
+  <div class="gb">
+    <div class="phone">
+      <div class="wah"><span class="av"><svg viewBox="0 0 44 44"><path d="M8 30 q7 -4 14 0 t14 0" stroke="#0f7d7e" stroke-width="2.6" fill="none" stroke-linecap="round"/><g fill="#c04f9b"><ellipse cx="22" cy="13" rx="4" ry="6"/><ellipse cx="15.5" cy="18" rx="6" ry="3.6" transform="rotate(-20 15.5 18)"/><ellipse cx="28.5" cy="18" rx="6" ry="3.6" transform="rotate(20 28.5 18)"/></g><circle cx="22" cy="19" r="3" fill="#f4b23f"/></svg></span><span><b>Restaurante Flotante Las Orquídeas</b><small>Cuenta de empresa · en línea</small></span></div>
+      <div class="ms" id="ms"></div>
+      <div class="qr" id="qr"></div>
+      <form class="inp" onsubmit="send(event)"><input id="inp" placeholder="Escriba un mensaje" autocomplete="off"><button aria-label="Enviar">➤</button></form>
+    </div>
+    <p class="note">Escriba como cliente: “¿cómo llego?”, “¿a qué hora abren?”, “¿cuánto cuesta el ceviche?”, “ya estoy en el malecón”.</p>
+  </div>
+  <div class="gc">
+    <div class="card">
+      <h3>Lo que ve su equipo</h3>
+      <p class="s">Lo marcado “Ejemplo” es inventado; lo “Nuevo” viene de su conversación con el asistente.</p>
+      <div class="kp"><div><b id="k1">46</b><small>preguntas respondidas hoy</small></div><div><b id="k2">2</b><small>lanchas por coordinar</small></div><div><b id="k3">3</b><small>reservas de mesa</small></div></div>
+    </div>
+    <div class="card"><h3>🚤 Lanchas por coordinar</h3><p class="s">Clientes que ya están en la Terminal Turística del Malecón.</p><div id="boats"></div></div>
+    <div class="card"><h3>📅 Reservas y tours</h3><p class="s">Mesas y grupos que pidieron por WhatsApp.</p><div id="res"></div></div>
+    <div class="card"><h3>Lo que más preguntan</h3><p class="s">Temas de la semana (ejemplo).</p><div id="bars"></div></div>
+  </div>
+</div>
+<p class="foot">Demo creada por DevHorse como propuesta para Restaurante Flotante Las Orquídeas. La lancha (gratis con consumo, sale de la Terminal Turística del Malecón de Puerto El Triunfo, sin horario fijo: se coordina al llegar), el horario (todos los días de 9:00 a. m. a 8:00 p. m.) y los precios (agua $1.00, soda $1.25, Pilsener $1.75, ceviche Las Orquídeas $20.00, pescado frito desde $8.00, tours en lancha desde $35.00) son los que nos compartió el restaurante. Los clientes, reservas, mensajes del equipo y estadísticas son de ejemplo. El mapa es una ilustración.</p>
+</div>
+<script>
+/* Datos que compartió el restaurante (WhatsApp, 30-nov-2026): lancha gratis con consumo desde la Terminal Turística del Malecón, sin horario fijo (avisar al llegar);
+   abierto todos los días 9:00–20:00 (cocina cierra 20:00); atiende el equipo por este WhatsApp; precios: agua 1.00, soda 1.25, Pilsener 1.75, ceviche Las Orquídeas 20.00, pescado frito desde 8.00, tours desde 35.00. */
+const MENU=[['🐟','Pescado frito','desde $8.00'],['🦐','Ceviche Las Orquídeas','$20.00'],['🍺','Pilsener','$1.75'],['🥤','Soda','$1.25'],['💧','Agua','$1.00']];
+const TRIES=['¿Cómo llego al restaurante?','¿La lancha cuesta?','¿A qué hora abren?','¿Qué tienen de comer?','¿Tienen tours?','Ya estoy en el malecón','Quiero reservar mesa'];
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const now=()=>new Date().toLocaleTimeString('es-SV',{hour:'2-digit',minute:'2-digit'});
+const fmt=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*(.+?)\*/g,'<b>$1</b>');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let Q=Promise.resolve(),flow=null,asked=46;
+const BOATS=[{n:'Familia Rivas',p:6,w:'hace 4 min',st:0},{n:'Kevin M.',p:2,w:'hace 9 min',st:1}];
+const RES=[{n:'Grupo de la iglesia',d:'Domingo · 12:30',p:18,t:'Mesa grande'},{n:'Andrea P.',d:'Sábado · 1:00 p. m.',p:4,t:'Mesa'},{n:'Luis y Carla',d:'Sábado · 10:00 a. m.',p:2,t:'Tour en lancha'}];
+const NEW={boat:null,res:null};
+function addEl(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('ms').appendChild(d);$('ms').scrollTop=1e6;return d}
+function say(txt,extra,qr,team){$('qr').innerHTML='';Q=Q.then(async()=>{const t=addEl('typ','<i></i><i></i><i></i>');await wait(team?1300:Math.min(1100,450+txt.length*2.2));t.remove();
+ addEl('bm '+(team?'team':'bot'),(team?'<span class="who">Equipo Las Orquídeas</span>':'')+fmt(txt)+(extra||'')+`<span class="tm">${now()}</span>`);if(!team){asked++;$('k1').textContent=asked}if(qr)setQR(qr)})}
+function sys(h){Q=Q.then(async()=>{await wait(400);addEl('hand',h)})}
+function me(txt){addEl('bm me',fmt(txt)+`<span class="tm">${now()} ✓✓</span>`)}
+function setQR(list){$('qr').innerHTML=list.map((q,i)=>`<button data-i="${i}">${q}</button>`).join('');$('qr').querySelectorAll('button').forEach(b=>b.onclick=()=>handle(list[+b.dataset.i]))}
+const MAIN=['🚤 Cómo llegar','🍤 Menú','🕘 Horario','🛶 Tours','📍 Ya llegué','📅 Reservar mesa'];
+const LOC=`<span class="loc"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#e8efe6"/><path d="M0 70 Q80 55 150 72 T300 64 V110 H0Z" fill="#9fd3dc"/><path d="M40 30 H260 M120 0 V68 M200 10 V66" stroke="#fff" stroke-width="6"/><rect x="110" y="56" width="70" height="10" fill="#8a6d4f"/><path d="M150 74 q30 10 60 4" stroke="#0f7d7e" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/><circle cx="218" cy="84" r="9" fill="#c04f9b"/><path d="M145 50 a9 9 0 1 1 0.1 0 Z" fill="#e53935"/><circle cx="145" cy="42" r="3.5" fill="#fff"/></svg><span><b>📍 Terminal Turística del Malecón</b>Puerto El Triunfo, Usulután · ilustración</span></span>`;
+const CARDS=`<div class="cat">${MENU.map(([e,n,p])=>`<div class="pc"><div class="im">${e}</div><div class="bd"><b>${n}</b><span class="pr">${p}</span></div></div>`).join('')}</div>`;
+const A={
+ hi:()=>say('¡Hola! 👋 Bienvenido al *Restaurante Flotante Las Orquídeas*, en Puerto El Triunfo.\n\nLe ayudo con cómo llegar en lancha, el menú, el horario y los tours. ¿Qué le gustaría saber?',null,MAIN),
+ llegar:()=>say('🚤 *La lancha es gratis con su consumo.*\n\nSale de la *Terminal Turística del Malecón* de Puerto El Triunfo. No tiene horario fijo: cuando llegue al Malecón, *escríbanos por aquí* y le coordinamos el cruce en el momento.',LOC,['📍 Ya llegué','🍤 Menú','🕘 Horario']),
+ costo:()=>say('🚤 La lancha *no tiene costo* para nuestros clientes: es gratis con su consumo en el restaurante.\n\nSale de la Terminal Turística del Malecón. Avísenos al llegar y le coordinamos el cruce.',null,['🚤 Cómo llegar','📍 Ya llegué','🍤 Menú']),
+ horario:()=>say('🕘 Abrimos *todos los días de 9:00 a. m. a 8:00 p. m.*\nLa cocina cierra a las 8:00 p. m.',null,['🚤 Cómo llegar','🍤 Menú','📅 Reservar mesa']),
+ menu:()=>{say('🍤 Algunos de nuestros platos y bebidas:',CARDS);say('Tenemos más opciones de mariscos y de tierra. ¿Le reservo mesa o le explico cómo llegar en lancha?',null,['📅 Reservar mesa','🚤 Cómo llegar','🛶 Tours'])},
+ ceviche:()=>say('🦐 El *Ceviche Las Orquídeas* cuesta *$20.00*.\n🐟 El *pescado frito*, desde *$8.00*.',null,['🍤 Menú','📅 Reservar mesa','🚤 Cómo llegar']),
+ bebida:()=>say('🥤 Bebidas: *Agua $1.00*, *Soda $1.25*, *Pilsener $1.75*.',null,['🍤 Menú','🚤 Cómo llegar']),
+ tours:()=>say('🛶 Tenemos *tours en lancha por islas y manglares*, desde *$35.00*.\n\n¿Quiere que el equipo le cotice uno para su grupo?',null,['Sí, cotizar tour','🍤 Menú','🚤 Cómo llegar']),
+ fb:()=>{say('Buena pregunta 🤔 Esa se la paso al equipo para que le responda aquí mismo. Mientras tanto, ¿le ayudo con algo más?',null,MAIN)},
+ thx:()=>say('¡Con gusto! 😊 Lo esperamos en Las Orquídeas.',null,['🚤 Cómo llegar','📅 Reservar mesa'])
+};
+function arrived(){flow={k:'boat'};say('¡Qué bueno! 🙌 ¿Cuántas personas vienen?',null,['1–2','3–4','5–8','9 o más'])}
+function reserve(kind){flow={k:'res',t:kind};say(kind==='tour'?'¡Perfecto! ¿Para qué día sería el tour?':'¡Con gusto! ¿Para qué día?',null,['Hoy','Mañana','Este sábado','Este domingo'])}
+function step(txt,n){const f=flow;
+ if(f.k==='boat'){if(!f.p){f.p=txt;return say('¿A nombre de quién?',null,['Familia Rivas'])}
+  f.n=txt;flow=null;NEW.boat={n:f.n,p:f.p,w:'ahora',st:0,nw:1};render();
+  say(`✅ ¡Listo, ${f.n.split(' ').slice(-1)[0]==='Rivas'?'familia Rivas':f.n.split(' ')[0]}! Ya le avisamos al equipo que están en la *Terminal Turística del Malecón* (${f.p} personas). Le escriben por aquí para coordinar el cruce.`);
+  sys('🔔 Aviso enviado al equipo');
+  say('¡Hola! Ya vamos por ustedes en la lancha 🚤 (mensaje de ejemplo del equipo)',null,['🍤 Ver menú','🙏 Gracias'],true);return}
+ if(f.k==='res'){if(!f.d){f.d=txt;return say('¿A qué hora?',null,f.t==='tour'?['9:00 a. m.','10:00 a. m.','2:00 p. m.']:['12:00 m.','1:00 p. m.','3:00 p. m.','6:00 p. m.'])}
+  if(!f.h){f.h=txt;return say('¿Cuántas personas?',null,['2','4','6','10 o más'])}
+  if(!f.p){f.p=txt;return say('¿A nombre de quién la dejo?',null,['Andrea Paredes'])}
+  f.n=txt;flow=null;const tour=f.t==='tour';NEW.res={n:f.n,d:`${f.d} · ${f.h}`,p:f.p,t:tour?'Tour en lancha':'Mesa',nw:1};render();
+  const card=`<span class="fc"><span class="tt">${tour?'Solicitud de tour':'Reserva de mesa'}</span><span class="r"><span>Día</span><b>${f.d}</b></span><span class="r"><span>Hora</span><b>${f.h}</b></span><span class="r"><span>Personas</span><b>${f.p}</b></span><span class="r"><span>Nombre</span><b>${f.n}</b></span></span>`;
+  say(`✅ ¡Gracias, ${f.n.split(' ')[0]}! ${tour?'El equipo le confirma el tour y el precio por aquí.':'El equipo le confirma la mesa por aquí.'}\n\nEl día que venga, avísenos al llegar al Malecón y le coordinamos la lancha 🚤`,card,['🍤 Menú','🚤 Cómo llegar']);
+  sys('🔔 Solicitud enviada al equipo');return}
+}
+function handle(raw){me(raw);const n=norm(raw.replace(/^[^\p{L}\p{N}]+/u,''));
+ if(flow)return step(raw.replace(/^[^\p{L}\p{N}]+/u,''),n);
+ if(/ya llegue|ya estoy|estoy en el malecon|estamos en el malecon|llegamos|ya llegamos/.test(n))return arrived();
+ if(/cotizar tour|^si, cotizar/.test(n))return reserve('tour');
+ if(/reserv|mesa|apartar/.test(n))return reserve('mesa');
+ if(/cuesta.*lancha|lancha.*(cuesta|cobra|precio|gratis|pagar|costo)|cobran la lancha/.test(n))return A.costo();
+ if(/como llego|como llegar|llegar|lancha|malecon|ubicac|donde|direcc|muelle|terminal/.test(n))return A.llegar();
+ if(/hora|abren|cierran|abierto|horario|domingo|lunes/.test(n))return A.horario();
+ if(/ceviche|pescado/.test(n))return A.ceviche();
+ if(/cerveza|pilsener|soda|agua|bebida|refresco/.test(n))return A.bebida();
+ if(/menu|comer|carta|platos|precio|cuanto|mariscos/.test(n))return A.menu();
+ if(/tour|isla|manglar|paseo/.test(n))return A.tours();
+ if(/gracias/.test(n))return A.thx();
+ if(/^(hola|buen|hey|saludos)/.test(n))return A.hi();
+ A.fb();
+}
+function send(e){e.preventDefault();const v=$('inp').value.trim();if(!v)return;$('inp').value='';handle(v)}
+function render(){
+ const B=[...(NEW.boat?[NEW.boat]:[]),...BOATS];
+ $('boats').innerHTML=B.map((b,i)=>`<div class="lq ${b.nw?'nw':''}"><span class="ic">🚤</span><span class="m"><b>${b.n}</b><span class="tg ${b.nw?'n':''}">${b.nw?'Nuevo':'Ejemplo'}</span><small>${b.p} personas · Terminal Turística del Malecón · ${b.w}</small></span><button class="go ${b.st?'done':''}" onclick="goBoat(${i})">${b.st?'✓ En camino':'Enviar lancha'}</button></div>`).join('');
+ const R=[...(NEW.res?[NEW.res]:[]),...RES];
+ $('res').innerHTML=R.map(r=>`<div class="lq ${r.nw?'nw':''}"><span class="ic">${r.t==='Tour en lancha'?'🛶':'🍽️'}</span><span class="m"><b>${r.n}</b><span class="tg ${r.nw?'n':''}">${r.nw?'Nuevo':'Ejemplo'}</span><small>${r.t} · ${r.d} · ${r.p} personas</small></span></div>`).join('');
+ $('k2').textContent=B.filter(b=>!b.st).length;$('k3').textContent=R.length;
+ const T=[['Lancha / cómo llegar',38],['Horario',21],['Menú y precios',19],['Tours',9],['Reservas',7]];
+ $('bars').innerHTML=T.map(([a,v])=>`<div class="bar"><span>${a}</span><span class="tr"><i style="width:${v/38*100}%"></i></span><b>${v}</b></div>`).join('');
+ window._B=B;
+}
+function goBoat(i){const b=window._B[i];b.st=1;render()}
+$('tries').innerHTML=TRIES.map((q,i)=>`<button onclick="tryQ(${i})">${q}</button>`).join('');
+function tryQ(i){handle(TRIES[i]);if(innerWidth<940)$('ms').scrollIntoView({behavior:'smooth',block:'center'})}
+addEl('dsep','Hoy');render();A.hi();
+</script>
+</body>
+</html>
