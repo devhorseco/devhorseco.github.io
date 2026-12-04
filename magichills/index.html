@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Magic Hills · Your stay, your way (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2d2a22;--muted:#7a7262;--line:#e8dfcc;--bg:#f7f1e5;--paper:#fffaf0;--leaf:#5f7f3e;--leaf2:#86a65a;--bam:#c99a5b;--clay:#c06a45;--sky:#9cc2c9;--sh:0 18px 38px -24px rgba(80,60,30,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Nunito Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;padding-bottom:24px;background-image:radial-gradient(rgba(150,120,70,.06) 1px,transparent 1px);background-size:16px 16px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.demobar{background:#3b3426;color:#f1e6cf;font-size:11.5px;padding:7px 14px;text-align:center;line-height:1.35}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,241,229,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-width:0}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{font-family:Fraunces,serif;font-size:20px;display:block;line-height:1}
+.brand small{display:block;font-size:11px;color:var(--muted)}
+@media(max-width:420px){.brand small{display:none}}
+.seg{display:flex;background:#ece2cd;border-radius:999px;padding:3px}
+.seg button{position:relative;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.badge{position:absolute;top:-5px;right:-4px;background:var(--clay);color:#fff;font-style:normal;font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.hero{position:relative;max-width:1080px;margin:14px auto 0;border-radius:28px;overflow:hidden;min-height:400px;display:flex;align-items:flex-end;color:#fff;box-shadow:var(--sh)}
+@media(max-width:1112px){.hero{margin:14px 16px 0}}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,25,15,0) 35%,rgba(30,25,15,.78))}
+.hero .in{position:relative;z-index:2;padding:40px 22px 22px}
+.phl{position:absolute;top:14px;right:14px;z-index:3;font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(255,250,240,.9);color:var(--muted);text-transform:uppercase}
+.hand{font-family:Caveat,cursive;font-size:32px;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(40,25,10,.7)}
+.hero h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(32px,6.4vw,54px);line-height:1.04;margin:6px 0 8px;max-width:700px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero p{max-width:560px;font-size:15px;opacity:.95;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.stay{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stay span{font-size:12.5px;background:rgba(255,250,240,.16);border:1px solid rgba(255,250,240,.35);padding:6px 11px;border-radius:999px}
+.sh{margin:26px 0 12px;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sh h2{font-family:Fraunces,serif;font-weight:700;font-size:clamp(26px,4vw,34px);line-height:1.05}
+.sh p{color:var(--muted);font-size:14px;max-width:560px}
+.house{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--sh)}
+@media(min-width:760px){.house{grid-template-columns:300px minmax(0,1fr);align-items:center}}
+.house .art{border-radius:18px;overflow:hidden;height:210px}
+.house .art svg{width:100%;height:100%;display:block}
+.house h3{font-family:Fraunces,serif;font-size:26px}
+.house .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.house .tags span{font-size:12px;font-weight:700;background:#eef2e2;color:#4c6631;padding:5px 10px;border-radius:999px}
+.house p{color:var(--muted);font-size:14px}
+.ex{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase;background:#f6e6c8;color:#8a6420;vertical-align:2px;margin-left:4px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.grid>*{min-width:0}
+@media(min-width:920px){.grid{grid-template-columns:minmax(0,1fr) 330px;align-items:start}.sticky{position:sticky;top:72px}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:18px}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.days button{flex:none;border:2px solid var(--line);border-radius:16px;padding:8px 12px;text-align:left;background:#fff}
+.days button b{display:block;font-size:14px}.days button small{color:var(--muted);font-size:11.5px}
+.days button.on{border-color:var(--leaf);background:#f1f5e6}
+.days button i{font-style:normal;font-size:10.5px;font-weight:800;color:var(--leaf);display:block}
+.dayhead{font-family:Caveat,cursive;font-size:28px;color:var(--clay);line-height:1;margin-bottom:6px}
+.note{font-size:12.5px;color:var(--muted)}
+.acts{display:grid;gap:9px;margin-top:10px}
+.act{border:2px solid var(--line);border-radius:18px;background:#fff;padding:11px 12px}
+.act.on{border-color:var(--leaf2);background:#f6f9ee}
+.act .top{display:flex;gap:11px;align-items:center;width:100%;text-align:left}
+.act .ic{font-size:22px;width:44px;height:44px;border-radius:14px;background:#f1ead9;display:grid;place-items:center;flex:none}
+.act .m{flex:1;min-width:0}.act b{display:block;font-size:14.5px}.act small{display:block;color:var(--muted);font-size:12.3px}
+.act .pr{font-size:11px;font-weight:800;color:#8a6420}
+.ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-weight:800;color:#fff}
+.act.on .ck{background:var(--leaf);border-color:var(--leaf)}
+.times{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px 55px}
+.times button{border:1.5px solid var(--line);border-radius:10px;padding:5px 10px;font-size:12.5px;font-weight:700;background:#fff}
+.times button.on{border-color:var(--leaf);background:var(--leaf);color:#fff}
+.times .lbl{font-size:11px;color:var(--muted);align-self:center;margin-right:2px}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.fld label{font-size:12px;font-weight:800;color:var(--muted)}
+.fld input,.fld textarea{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;width:100%}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1.5px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;background:#fff}
+.pill.on{border-color:var(--clay);background:#fbebe2;color:var(--clay)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--leaf);color:#fff;font-weight:800;padding:14px 20px;border-radius:16px;font-size:15px;width:100%;box-shadow:0 10px 22px -12px rgba(95,127,62,.9)}
+.sum h3{font-family:Fraunces,serif;font-size:22px;margin-bottom:6px}
+.it{list-style:none}
+.it li{display:flex;gap:9px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.it li:last-child{border-bottom:0}
+.it .t{width:46px;flex:none;font-weight:800;color:var(--leaf)}
+.it .d{font-family:Caveat,cursive;font-size:22px;color:var(--clay);padding-top:8px;border:0}
+.empty{color:var(--muted);font-size:13px}
+/* chat */
+.phone{background:#e9e1d3;border-radius:22px;overflow:hidden;border:1px solid var(--line);max-width:440px;margin:0 auto;box-shadow:var(--sh)}
+.wah{background:#075e54;color:#fff;display:flex;gap:10px;align-items:center;padding:10px 14px}
+.wah .av{width:36px;height:36px;border-radius:50%;background:#fffaf0;display:grid;place-items:center;flex:none}
+.wah b{font-size:14.5px;display:block}.wah small{opacity:.8;font-size:11.5px}
+.chat{padding:12px;display:flex;flex-direction:column;gap:7px;min-height:260px}
+.msg{max-width:90%;padding:8px 11px 6px;border-radius:14px;font-size:13.3px;line-height:1.42;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-wrap;animation:in .35s;background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.msg.me{background:#d9fdd3;align-self:flex-end;border-top-left-radius:14px;border-top-right-radius:4px}
+.msg .tm{display:block;text-align:right;font-size:10.5px;color:#7a8a8f;margin-top:2px}
+.msg .act2{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;white-space:normal}.msg .act2 span{font-size:12px;font-weight:700;color:#0a7cff;background:#f2f7ff;border-radius:8px;padding:5px 9px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.tabs{display:flex;gap:6px;margin:12px 0;justify-content:center;flex-wrap:wrap}
+.tabs button{padding:9px 13px;border-radius:999px;background:#ece2cd;font-size:12.5px;font-weight:800;color:var(--muted)}
+.tabs button.on{background:var(--leaf);color:#fff}
+/* team */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:var(--sh)}
+.kpi small{color:var(--muted);font-size:12px;font-weight:700}.kpi b{display:block;font-size:25px;font-family:Fraunces,serif}
+.kpi.hl{background:var(--leaf);color:#fff;border:0}.kpi.hl small{color:#e6f0d6}
+.tm2{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}@media(min-width:920px){.tm2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.tline .row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.tline .row b.t{color:var(--leaf)}
+.tline .row.nw{background:#fbf0e4;border-radius:10px;padding:8px}
+.tline small{display:block;color:var(--muted);font-size:12px}
+.tg2{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase;margin-left:5px;vertical-align:1px;background:#ece2cd;color:#7a6a50}
+.tg2.n{background:var(--clay);color:#fff}
+.who{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.who .n{margin-left:auto;font-weight:800;font-family:Fraunces,serif;font-size:18px}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:24px 16px 0;max-width:820px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="demobar">DevHorse demo for Magic Hills Bali · Houses, activities, check-in/out and location from public listings · Guest, dates, times and team schedule are samples · Prices to be confirmed · Illustrations instead of photos · Messages simulated</div>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#5f7f3e"/><path d="M5 27 L15 15 L21 22 L26 17 L33 27Z" fill="#c99a5b"/><path d="M15 15 L17.5 18 L12.5 18Z" fill="#fffaf0"/><path d="M5 29 q7 -3 14 0 t14 0" stroke="#86a65a" stroke-width="2" fill="none"/><circle cx="27" cy="10" r="3.2" fill="#ffe2a8"/></svg><div><b>Magic Hills</b><small>Selat · Karangasem · Bali</small></div></div>
+  <div class="seg"><button id="tG" class="on" onclick="view('g')">Guest</button><button id="tT" onclick="view('t')">Team<i class="badge" id="bdg" hidden>1</i></button></div>
+</header>
+
+<div id="vG">
+<section class="hero">
+  <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b880"/><stop offset=".55" stop-color="#f7d9a6"/><stop offset="1" stop-color="#cfe0c4"/></linearGradient></defs>
+    <rect width="1200" height="460" fill="url(#sk)"/>
+    <circle cx="980" cy="120" r="42" fill="#fff3d6" opacity=".9"/>
+    <path d="M520 300 L760 70 Q775 58 790 70 L1030 300Z" fill="#8a8ea0" opacity=".85"/><path d="M745 95 L760 70 Q775 58 790 70 L805 95 Q775 88 745 95Z" fill="#f3f0ea"/>
+    <path d="M0 300 Q300 250 600 290 T1200 270 V460 H0Z" fill="#86a65a"/>
+    <g stroke="#a9c27a" stroke-width="3" fill="none" opacity=".9"><path d="M0 330 Q300 290 600 325 T1200 305"/><path d="M0 360 Q300 322 600 355 T1200 337"/><path d="M0 392 Q300 356 600 388 T1200 370"/><path d="M0 425 Q300 390 600 420 T1200 404"/></g>
+    <path d="M0 380 Q250 350 520 372 L520 460 H0Z" fill="#5f7f3e" opacity=".85"/>
+    <g transform="translate(110 210)"><path d="M0 160 L0 70 Q70 -10 140 70 L140 160Z" fill="#c99a5b"/><path d="M-12 76 Q70 -24 152 76" stroke="#8a6230" stroke-width="10" fill="none"/><g stroke="#a57a42" stroke-width="3"><path d="M20 160 V80"/><path d="M45 160 V48"/><path d="M70 160 V38"/><path d="M95 160 V48"/><path d="M120 160 V80"/></g><rect x="50" y="100" width="40" height="60" rx="20" fill="#3b3426"/><circle cx="70" cy="70" r="9" fill="#ffe2a8"/></g>
+    <rect x="290" y="350" width="170" height="26" rx="8" fill="#9cc2c9"/>
+    <g fill="#5f7f3e"><path d="M1040 300 q20 -90 6 -150 q28 50 12 150Z"/><path d="M1080 300 q-6 -80 30 -130 q-4 60 -16 130Z"/></g>
+  </svg>
+  <span class="phl">Illustration: your photo goes here</span>
+  <div class="in">
+    <div class="hand">Om Swastiastu, Emma!</div>
+    <h1>Your days at Magic Hills, planned before you arrive</h1>
+    <p>Pick what you'd like to do each day, at the time that suits you. We'll get everything ready, so you only have to show up and enjoy the hills.</p>
+    <div class="stay"><span>🏡 <b>Avatar House</b> (sample)</span><span>📅 Fri 18 → Mon 21 Dec · 3 nights</span><span>👥 2 guests</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="sh"><h2>Your house</h2><p>The guest sees their own house here, with what's waiting for them.</p></div>
+  <div class="house">
+    <div class="art"><svg viewBox="0 0 300 210" preserveAspectRatio="xMidYMid slice"><rect width="300" height="210" fill="#f3e2c2"/><path d="M0 150 Q150 120 300 145 V210 H0Z" fill="#86a65a"/><path d="M60 170 V80 Q130 0 200 80 V170Z" fill="#c99a5b"/><path d="M48 86 Q130 -12 212 86" stroke="#8a6230" stroke-width="9" fill="none"/><g stroke="#a57a42" stroke-width="2.5"><path d="M85 170 V70"/><path d="M110 170 V48"/><path d="M135 170 V40"/><path d="M160 170 V50"/><path d="M185 170 V76"/></g><rect x="200" y="160" width="80" height="18" rx="6" fill="#9cc2c9"/><circle cx="130" cy="80" r="7" fill="#ffe2a8"/><path d="M240 40 L260 20 L280 40Z" fill="#8a8ea0"/></svg></div>
+    <div>
+      <h3>Avatar House <span class="ex">Sample</span></h3>
+      <div class="tags"><span>🏊 Private pool</span><span>🌿 Private garden</span><span>⛰️ Mount Agung view</span><span>🎋 Open-air bamboo</span></div>
+      <p>Check-in from 15:00 · check-out by 12:00. Nights in Selat are cool, so the houses are open-air with fans, no air-con. We talk on WhatsApp: just message us any time.</p>
+    </div>
+  </div>
+
+  <div class="sh"><h2>Plan your days</h2><p>Tap a day, choose activities and times. Nothing is charged here: the team confirms everything with you.</p></div>
+  <div class="grid">
+    <section class="card" id="planner"></section>
+    <aside class="card sum sticky" id="sum"></aside>
+  </div>
+  <div id="doneBox" hidden>
+    <div class="sh"><h2>All set!</h2><p>This is what the guest gets back, and what the team receives:</p></div>
+    <div class="tabs"><button id="cg" class="on" onclick="chatTab('g')">📱 Guest</button><button id="ct" onclick="chatTab('t')">🛖 Team</button></div>
+    <div class="phone"><div class="wah"><span class="av"><svg viewBox="0 0 38 38" width="28" height="28"><path d="M5 27 L15 15 L21 22 L26 17 L33 27Z" fill="#c99a5b"/><circle cx="27" cy="10" r="3.2" fill="#e8a317"/></svg></span><span><b id="chT">Magic Hills Bali</b><small>Business account · online</small></span></div><div class="chat" id="chat"></div></div>
+  </div>
+</div>
+</div>
+
+<div id="vT" hidden>
+  <div class="wrap" style="padding-top:18px">
+    <h2 style="font-family:Fraunces,serif;font-size:30px">Team view: Saturday 19 Dec</h2>
+    <p class="note">What Pak Nyoman and the team see for the day. Items tagged “Sample” are made up; “New” comes from the itinerary you just confirmed.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="tm2">
+      <section class="card"><h3 style="font-family:Fraunces,serif">Day plan, all houses</h3><p class="note" style="margin-bottom:8px">Sorted by time, so everyone knows what's next.</p><div class="tline" id="tline"></div></section>
+      <section class="card"><h3 style="font-family:Fraunces,serif">Who needs what</h3><p class="note" style="margin-bottom:8px">Counts for the kitchen, therapists and drivers.</p><div id="needs"></div></section>
+    </div>
+  </div>
+</div>
+<p class="foot">Demo created by DevHorse as a proposal for Magic Hills Bali. House names, private pools and gardens, the activities (yoga, tours, trekking, massages, movie nights, room service, taxi), 15:00 check-in and 12:00 check-out, the 360° views of Mount Agung and rice terraces, and nearby places (Tukad Cepung waterfall, Besakih temple) come from public listings. The guest, the house assignment, dates, times, prices and the team's schedule are samples. Illustrations instead of photos.</p>
+
+<script>
+/* Fuentes públicas: casas con nombre, piscinas y jardines privados, actividades (yoga, tours, caminatas, masajes, cine, room service, taxi), check-in 15:00 / check-out 12:00,
+   ~2 h del aeropuerto, comunicación por WhatsApp, casas abiertas sin aire acondicionado, Tukad Cepung y Besakih cerca. Horarios y precios: EJEMPLO / por confirmar. */
+const DAYS=[{k:'d1',n:'Fri 18',s:'Arrival',note:'Check-in from 15:00',acts:['taxi','dinner','movie']},{k:'d2',n:'Sat 19',s:'Full day',acts:['yoga','trek','water','massage','dinner','movie']},{k:'d3',n:'Sun 20',s:'Full day',acts:['yoga','temple','massage','dinner','movie']},{k:'d4',n:'Mon 21',s:'Departure',note:'Check-out by 12:00',acts:['yoga','taxiout']}];
+const ACT={
+ taxi:{ic:'🚕',n:'Taxi from the airport',d:'About 2 hours to Selat. Tell us your landing time.',t:['Lands 09:00','Lands 11:30','Lands 14:00'],p:'Price to confirm'},
+ taxiout:{ic:'🚕',n:'Taxi to your next stop',d:'Airport, Ubud or anywhere in Bali',t:['09:00','10:30','12:00'],p:'Price to confirm'},
+ yoga:{ic:'🧘',n:'Sunrise yoga',d:'Facing Mount Agung, as the valley wakes up',t:['06:30','07:30'],p:'Ask us'},
+ trek:{ic:'🥾',n:'Rice terrace trek',d:'Walk through the farmers’ terraces around Selat',t:['07:00','15:30'],p:'Price to confirm'},
+ water:{ic:'💧',n:'Tukad Cepung waterfall',d:'The cave waterfall, about 40 min away',t:['08:00','10:00'],p:'Price to confirm'},
+ temple:{ic:'🛕',n:'Besakih temple',d:'Bali’s mother temple, on the slopes of Agung',t:['08:00','13:00'],p:'Price to confirm'},
+ massage:{ic:'💆',n:'Balinese massage',d:'In your house, 60 or 90 minutes',t:['10:00','14:00','16:00','17:30'],x:['60 min','90 min'],p:'Price to confirm'},
+ dinner:{ic:'🍛',n:'Dinner in your house',d:'From our restaurant, served in your house',t:['18:30','19:30','20:30'],p:'From the menu'},
+ movie:{ic:'🎬',n:'Movie night',d:'Under the bamboo, with snacks',t:['19:30','20:30'],p:'Ask us'}};
+const S={day:'d1',sel:{},occ:[],diet:'',done:false};
+const $=id=>document.getElementById(id);
+const key=(d,a)=>d+'|'+a;
+function planner(){const D=DAYS.find(x=>x.k===S.day);
+ $('planner').innerHTML=`<div class="days">${DAYS.map(d=>{const n=Object.keys(S.sel).filter(k=>k.startsWith(d.k+'|')).length;return `<button class="${d.k===S.day?'on':''}" onclick="S.day='${d.k}';planner()"><b>${d.n}</b><small>${d.s}</small><i>${n?n+' planned':''}</i></button>`}).join('')}</div>
+ <div class="dayhead">${D.n} · ${D.s}</div>${D.note?`<p class="note">🕒 ${D.note}</p>`:''}
+ <div class="acts">${D.acts.map(a=>{const A=ACT[a],k=key(D.k,a),v=S.sel[k];return `<div class="act ${v?'on':''}"><button class="top" onclick="tog('${k}')"><span class="ic">${A.ic}</span><span class="m"><b>${A.n}</b><small>${A.d}</small><span class="pr">${A.p}</span></span><span class="ck">${v?'✓':''}</span></button>${v?`<div class="times"><span class="lbl">Time <span class="ex">sample</span></span>${A.t.map(t=>`<button class="${v.t===t?'on':''}" onclick="setT('${k}','${t}')">${t}</button>`).join('')}${A.x?`<span class="lbl" style="margin-left:6px">Length</span>${A.x.map(x=>`<button class="${v.x===x?'on':''}" onclick="setX('${k}','${x}')">${x}</button>`).join('')}`:''}</div>`:''}</div>`}).join('')}</div>
+ ${S.day==='d4'?`<div style="margin-top:16px"><div class="fld"><label>Anything we should know? Food, allergies…</label><input value="${S.diet}" oninput="S.diet=this.value" placeholder="e.g. vegetarian, no peanuts"></div>
+ <div class="fld"><label>Celebrating something?</label><div class="pills">${['Honeymoon','Birthday','Anniversary','Just because'].map(o=>`<button class="pill ${S.occ.includes(o)?'on':''}" onclick="togO('${o}')">${o}</button>`).join('')}</div></div>
+ <button class="btn" onclick="confirmIt()">🌿 Send my plan to the team</button><p class="note" style="text-align:center;margin-top:8px">No payment now. The team confirms times and prices on WhatsApp.</p></div>`
+ :`<button class="btn" style="margin-top:16px" onclick="nextDay()">Next day →</button>`}`;sum()}
+function tog(k){if(S.sel[k])delete S.sel[k];else{const a=k.split('|')[1];S.sel[k]={t:ACT[a].t[0],x:ACT[a].x?ACT[a].x[0]:null}}planner()}
+function setT(k,t){S.sel[k].t=t;planner()}
+function setX(k,x){S.sel[k].x=x;planner()}
+function togO(o){const i=S.occ.indexOf(o);i>=0?S.occ.splice(i,1):S.occ.push(o);planner()}
+function nextDay(){const i=DAYS.findIndex(d=>d.k===S.day);S.day=DAYS[i+1].k;planner();$('planner').scrollIntoView({behavior:'smooth',block:'start'})}
+const tv=t=>{const m=t.match(/(\d\d):(\d\d)/);return m?+m[1]*60+ +m[2]:0};
+function list(){return DAYS.map(d=>({d,items:Object.entries(S.sel).filter(([k])=>k.startsWith(d.k+'|')).map(([k,v])=>({a:k.split('|')[1],...v})).sort((x,y)=>tv(x.t)-tv(y.t))}))}
+function sum(){const L=list();const n=Object.keys(S.sel).length;
+ $('sum').innerHTML=`<h3>Your plan</h3>${n?`<ul class="it">${L.filter(x=>x.items.length).map(x=>`<li class="d">${x.d.n}</li>`+x.items.map(i=>`<li><span class="t">${i.t.replace('Lands ','✈ ')}</span><span>${ACT[i.a].ic} ${ACT[i.a].n}${i.x?' · '+i.x:''}</span></li>`).join('')).join('')}</ul>`:`<p class="empty">Nothing yet. Tap an activity to add it to your days.</p>`}
+ <p class="note" style="margin-top:10px">🏡 Avatar House · 3 nights · 2 guests<br>💬 The team confirms everything on WhatsApp.</p>`}
+function msgG(){const L=list().filter(x=>x.items.length);return `Om Swastiastu Emma! 🌿 We have your plan:\n\n`+L.map(x=>`*${x.d.n}*\n`+x.items.map(i=>`${i.t.replace('Lands ','✈ ')} · ${ACT[i.a].n}${i.x?' ('+i.x+')':''}`).join('\n')).join('\n\n')+`\n\nWe'll confirm times and prices here before you arrive. See you in the hills! 🏡`}
+function msgT(){const L=list().filter(x=>x.items.length);return `📋 *New guest plan · Avatar House*\n👤 Emma W. · 2 guests · 18–21 Dec\n`+(S.occ.length?`🎉 ${S.occ.join(', ')}\n`:'')+(S.diet?`🥗 ${S.diet}\n`:'')+`\n`+L.map(x=>`*${x.d.n}*\n`+x.items.map(i=>`${i.t.replace('Lands ','✈ ')} · ${ACT[i.a].ic} ${ACT[i.a].n}${i.x?' ('+i.x+')':''}`).join('\n')).join('\n\n')}
+let TAB='g';
+function chatTab(t){TAB=t;$('cg').className=t==='g'?'on':'';$('ct').className=t==='t'?'on':'';$('chT').textContent=t==='g'?'Magic Hills Bali':'Magic Hills · Guest plans';
+ const fm=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*(.+?)\*/g,'<b>$1</b>');const now=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+ $('chat').innerHTML=t==='g'?`<div class="msg">${fm(msgG())}<span class="tm">${now} ✓✓</span></div><div class="msg me">Perfect, thank you! 🙏<span class="tm">${now}</span></div>`:`<div class="msg">${fm(msgT())}<div class="act2"><span>✅ Confirm all</span><span>💬 Message guest</span><span>🗓️ Add to day plan</span></div><span class="tm">${now}</span></div>`}
+function confirmIt(){if(!Object.keys(S.sel).length){alertBox();return}S.done=true;$('doneBox').hidden=false;$('bdg').hidden=false;chatTab('g');team();$('doneBox').scrollIntoView({behavior:'smooth'})}
+function alertBox(){const p=$('planner');const n=document.createElement('p');n.className='note';n.style.cssText='color:#c06a45;font-weight:800;margin-top:8px;text-align:center';n.textContent='Add at least one activity first 🌿';p.appendChild(n)}
+const SAMPLE=[['06:30','yoga','Summer House','2 guests'],['07:00','trek','Nomad House','2 guests'],['08:00','water','Princess House','4 guests'],['10:00','massage','Mermaid House','1 × 90 min'],['14:00','massage','Eden House','2 × 60 min'],['15:00','taxi','Bliss House','arriving, lands 12:40'],['18:30','dinner','Summer House','2 guests'],['19:30','dinner','Queen House','3 guests'],['20:30','movie','Nomad House','2 guests']];
+function team(){const mine=(list().find(x=>x.d.k==='d2')||{items:[]}).items.map(i=>[i.t.replace('Lands ',''),i.a,'Avatar House','2 guests'+(i.x?' · '+i.x:''),1]);
+ const all=[...SAMPLE,...mine].sort((a,b)=>tv(a[0])-tv(b[0]));
+ $('tline').innerHTML=all.map(r=>`<div class="row ${r[4]?'nw':''}"><b class="t">${r[0]}</b><span>${ACT[r[1]].ic} <b>${ACT[r[1]].n}</b><span class="tg2 ${r[4]?'n':''}">${r[4]?'New':'Sample'}</span><small>${r[2]} · ${r[3]}</small></span></div>`).join('');
+ const c=a=>all.filter(r=>r[1]===a).length;
+ $('needs').innerHTML=[['🧘','Yoga mats',c('yoga')],['💆','Massages (therapists)',c('massage')],['🍛','Dinners to serve',c('dinner')],['🎬','Movie nights',c('movie')],['🚕','Drivers needed',c('taxi')+c('taxiout')],['🥾','Guided treks / tours',c('trek')+c('water')+c('temple')]].map(([i,n,v])=>`<div class="who">${i} ${n}<span class="n">${v}</span></div>`).join('');
+ $('kpis').innerHTML=`<div class="kpi"><small>Houses with guests</small><b>${8}</b></div><div class="kpi"><small>Activities today</small><b>${all.length}</b></div><div class="kpi"><small>Plans received this week</small><b>${S.done?7:6}</b></div><div class="kpi hl"><small>Waiting to confirm</small><b>${S.done?1:0}</b></div>`}
+function view(v){$('vG').hidden=v!=='g';$('vT').hidden=v!=='t';$('tG').className=v==='g'?'on':'';$('tT').className=v==='t'?'on':'';if(v==='t'){$('bdg').hidden=true;team()}scrollTo({top:0,behavior:'smooth'})}
+planner();team();
+</script>
+</body>
+</html>
