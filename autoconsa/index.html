@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Seguimiento de colisiones por WhatsApp (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16212b;--muted:#5f6d79;--line:#e1e6eb;--bg:#f3f5f7;--card:#fff;--pri:#1f4e79;--pri2:#2f6fa8;--acc:#e8a317;--ok:#1f9d6b;--warn:#d9822b;--wa:#075e54;--sh:0 16px 34px -22px rgba(20,40,60,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden;padding-bottom:24px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.demobar{background:#101820;color:#d6e2ee;font-size:11.5px;padding:7px 14px;text-align:center;line-height:1.35}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0;flex-wrap:wrap}
+header .lg{width:40px;height:40px;border-radius:12px;background:var(--pri);display:grid;place-items:center;flex:none}
+header b{font-size:18px;display:block;line-height:1.1}
+header small{color:var(--muted);font-size:12px}
+header .pilot{margin-left:auto;font-size:12px;font-weight:800;background:#fff4dc;color:#8a5a00;padding:6px 11px;border-radius:999px}
+.hero{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.06;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--pri2)}
+.lead{color:var(--muted);font-size:15px;margin-top:8px;max-width:620px}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kp div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px}
+.kp b{display:block;font-size:24px;font-weight:800}.kp small{font-size:11.5px;color:var(--muted);font-weight:600}
+.kp div.hl{background:var(--pri);color:#fff;border:0}.kp div.hl small{color:#cfe0f0}
+.main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.main>*{min-width:0}
+@media(min-width:980px){.main{grid-template-columns:minmax(0,1fr) 390px;align-items:start}.side{position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:16px;margin-bottom:16px}
+.card h3{font-size:17px}.card .s{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+.board{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(150px,1fr));overflow-x:auto;padding-bottom:4px}
+.col{background:#f5f7f9;border-radius:14px;padding:8px;min-width:150px}
+.col h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin:2px 4px 8px;display:flex;justify-content:space-between}
+.car{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 9px;margin-bottom:7px;font-size:12.5px}
+.car.on{border-color:var(--pri2);box-shadow:0 0 0 3px #dbe9f6}
+.car b{font-size:13px;display:block}
+.car small{display:block;color:var(--muted);font-size:11.3px}
+.car .pl{display:inline-block;font-size:10.5px;font-weight:800;background:#eef2f6;border-radius:5px;padding:1px 5px;margin-top:3px;letter-spacing:.5px}
+.car .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:4px}
+.car .dot.w{background:var(--warn)}
+.det{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.det{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tl{list-style:none;position:relative}
+.tl li{position:relative;padding:0 0 12px 26px;font-size:13px;color:var(--muted)}
+.tl li:before{content:"";position:absolute;left:7px;top:16px;bottom:-2px;width:2px;background:#e3e8ed}
+.tl li:last-child:before{display:none}
+.tl li i{position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;border:2px solid #cfd8e0;background:#fff}
+.tl li.done{color:var(--ink)}.tl li.done i{background:var(--ok);border-color:var(--ok)}
+.tl li.now{color:var(--ink);font-weight:700}.tl li.now i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 4px #fdefd0}
+.tl small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.ph{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f4f6f8}
+.ph svg{display:block;width:100%;height:150px}
+.ph span{display:block;font-size:11.5px;color:var(--muted);padding:6px 9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--pri);color:#fff;font-weight:800;padding:12px 16px;border-radius:12px;font-size:14px;width:100%;margin-top:10px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.g{background:#eef2f6;color:var(--ink)}
+.tgl{display:flex;align-items:center;gap:8px;font-size:12.5px;margin-top:10px;color:var(--muted)}
+.agenda .slot{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:7px;font-size:13px}
+.agenda .slot.nw{background:#fff7e6;border-color:#f3c76b;box-shadow:0 0 0 3px #fdefd0}
+.agenda .t{width:58px;font-weight:800;flex:none}
+.agenda small{display:block;color:var(--muted);font-size:11.5px}
+.tg{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase;background:#eef2f6;color:#6c7a86;margin-left:4px;vertical-align:1px}
+.tg.n{background:var(--acc);color:#3a2600}
+/* phone */
+.phone{background:#fff;border-radius:30px;box-shadow:0 30px 60px -28px rgba(10,30,50,.55);border:8px solid #18212a;overflow:hidden;max-width:390px;margin:0 auto}
+.wah{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;background:var(--wa)}
+.wah .av{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.wah b{display:block;font-size:14px}.wah small{font-size:11px;opacity:.85}
+.ms{height:470px;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:7px;background:#ece5dd;scroll-behavior:smooth}
+.bm{max-width:88%;padding:8px 10px 6px;border-radius:14px;font-size:13.2px;white-space:pre-wrap;word-wrap:break-word;animation:in .3s;flex:none;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.bm.bot{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.bm.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:4px}
+.bm .tm{display:block;text-align:right;font-size:10.5px;color:#7a8a8f;margin-top:2px}
+.bm .im{display:block;margin:-2px -4px 6px;border-radius:10px;overflow:hidden;white-space:normal}
+.bm .im svg{display:block;width:100%;height:130px}
+.dsep{align-self:center;font-size:10.5px;font-weight:800;color:#6d7b7e;background:rgba(255,255,255,.88);padding:3px 9px;border-radius:8px;text-transform:uppercase;flex:none}
+.typ{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:4px;flex:none}
+.typ i{width:6px;height:6px;border-radius:50%;background:#9aa;animation:bl 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{transform:translateY(-4px);opacity:.5}}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:1px solid #eee;background:#fafafa;min-height:48px}
+.qr button{border:1.5px solid #8fb5d8;color:var(--pri);background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.how{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.how div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.how b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:22px 16px 0;max-width:860px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="demobar">Demo de DevHorse para Automotores Continental · Talleres de colisión · Vehículos, clientes, fotos y fechas de ejemplo · Fotos ilustradas · Mensajes de WhatsApp simulados</div>
+<div class="wrap">
+<header>
+  <span class="lg"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 15l2-6h14l2 6v4h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3z" fill="#fff"/><path d="M6.5 10h11l1 3h-13z" fill="#1f4e79"/></svg></span>
+  <div><b>Seguimiento de colisiones</b><small>Propuesta para Automotores Continental · piloto en un taller</small></div>
+  <span class="pilot">🧪 Piloto: Taller Quito Norte (ejemplo)</span>
+</header>
+<div class="hero">
+  <div>
+    <h1>Que el cliente sepa cómo va su carro <em>sin tener que llamar.</em></h1>
+    <p class="lead">El asesor avanza la etapa en el tablero y el cliente recibe un aviso por WhatsApp con foto. Cuando el carro está listo, el cliente elige su hora de entrega y aparece en la agenda del taller.</p>
+  </div>
+  <div class="kp">
+    <div><b id="k1">23</b><small>vehículos en taller</small></div>
+    <div><b id="k2">41</b><small>avisos enviados esta semana</small></div>
+    <div><b id="k3">4</b><small>entregas agendadas hoy</small></div>
+    <div class="hl"><b id="k4">0</b><small>llamadas de “¿cómo va?” hoy</small></div>
+  </div>
+</div>
+<div class="main">
+  <div>
+    <div class="card">
+      <h3>Tablero del taller</h3>
+      <p class="s">Toque un vehículo para ver su avance y lo que recibe el cliente. Todos son de ejemplo.</p>
+      <div class="board" id="board"></div>
+    </div>
+    <div class="card">
+      <div class="det">
+        <div><h3 id="dTitle"></h3><p class="s" id="dSub"></p><ul class="tl" id="tl"></ul></div>
+        <div>
+          <div class="ph"><div id="dPhoto"></div><span id="dCap"></span></div>
+          <label class="tgl"><input type="checkbox" id="wPhoto" checked> Adjuntar foto de la etapa al aviso</label>
+          <button class="btn" id="adv" onclick="advance()"></button>
+          <p class="note" style="text-align:left">El aviso sale del WhatsApp del taller con el nombre del asesor. El cliente puede responder y el asesor lo ve.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card agenda"><h3>📅 Agenda de entregas</h3><p class="s">Los clientes eligen su hora cuando el vehículo está listo.</p><div id="agenda"></div></div>
+  </div>
+  <div class="side">
+    <div class="phone">
+      <div class="wah"><span class="av"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 15l2-6h14l2 6v4h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3z" fill="#1f4e79"/></svg></span><span><b>Taller de colisiones</b><small id="waSub">Cuenta de empresa</small></span></div>
+      <div class="ms" id="ms"></div>
+      <div class="qr" id="qr"></div>
+    </div>
+    <p class="note">Esto es lo que ve el cliente del vehículo seleccionado.</p>
+  </div>
+</div>
+<div class="card" style="margin-top:4px"><h3>Cómo sería el piloto</h3><p class="s">Empezamos en un solo taller, sin cambiar cómo trabajan hoy.</p>
+  <div class="how"><div><b>1. Un taller, un mes</b>Arrancamos con los asesores de un taller y los vehículos que ingresen ese mes.</div><div><b>2. Sus etapas y sus textos</b>Usamos las etapas y los mensajes que ustedes ya manejan, con fotos del celular del asesor.</div><div><b>3. Su WhatsApp</b>Los avisos salen del número del taller (WhatsApp Business). El cliente responde y lo atiende el asesor.</div><div><b>4. Medimos</b>Cuántas llamadas de “¿cómo va?” bajan y cuánto tardan las entregas. Con eso deciden si se extiende.</div></div>
+</div>
+<p class="foot">Demo creada por DevHorse como propuesta para Automotores Continental. Las etapas son un ejemplo de flujo de colisión; en el piloto se usan las de su taller. Vehículos, placas, clientes, asesores, fotos (ilustraciones), fechas y cifras son de ejemplo. No representa marcas ni aseguradoras.</p>
+</div>
+<script>
+const ST=[['ing','Ingreso y fotos de recepción','📥'],['ase','Aprobación de la aseguradora','📄'],['rep','Repuestos','📦'],['lat','Latonería','🔧'],['pin','Pintura','🎨'],['arm','Armado y pulido','🛠️'],['cal','Control de calidad y lavado','✅'],['lis','Listo para entrega','🚗']];
+const COLS=[['Recepción',[0,1]],['Repuestos',[2]],['En reparación',[3,4,5]],['Listos',[6,7]]];
+const MSG={
+ ing:(c)=>`Hola ${c.f} 👋 Recibimos su ${c.v} (${c.pl}) en el taller. Estas son las fotos de recepción.\n\nLe avisaremos por aquí cada vez que avance. Su asesor es *${c.a}*.`,
+ ase:(c)=>`📄 *${c.pl}*: enviamos el presupuesto a su aseguradora. Le avisamos en cuanto lo aprueben.`,
+ rep:(c)=>`📦 *${c.pl}*: la aseguradora aprobó la reparación ✅. Pedimos los repuestos; le avisamos cuando lleguen.`,
+ lat:(c)=>`🔧 *${c.pl}*: llegaron los repuestos y su vehículo entró a *latonería*.`,
+ pin:(c)=>`🎨 *${c.pl}*: su vehículo está en *pintura*. Así va 👇`,
+ arm:(c)=>`🛠️ *${c.pl}*: estamos en *armado y pulido*. Ya falta poco.`,
+ cal:(c)=>`✅ *${c.pl}*: pasó a *control de calidad y lavado*.`,
+ lis:(c)=>`🚗 *¡Su ${c.v} está listo!* (${c.pl})\n\n¿Cuándo prefiere retirarlo? Elija una hora y queda agendada.`
+};
+const CARS=[
+ {id:1,pl:'PCX-4821',v:'SUV gris',n:'María José Andrade',a:'Pablo',s:4,d:'Ingresó el 25 nov'},
+ {id:2,pl:'PDB-1093',v:'sedán blanco',n:'Jorge Villacís',a:'Andrea',s:1,d:'Ingresó el 2 dic',w:1},
+ {id:3,pl:'PBK-7730',v:'camioneta roja',n:'Lucía Paredes',a:'Pablo',s:2,d:'Ingresó el 28 nov',w:1},
+ {id:4,pl:'PCZ-2208',v:'hatchback azul',n:'Diego Salazar',a:'Andrea',s:6,d:'Ingresó el 21 nov'},
+ {id:5,pl:'PDA-5512',v:'sedán negro',n:'Carolina Mena',a:'Pablo',s:3,d:'Ingresó el 26 nov'},
+ {id:6,pl:'PBX-9046',v:'SUV blanca',n:'Andrés Torres',a:'Andrea',s:0,d:'Ingresó hoy'}
+];
+const AG=[['9:00','PBY-3321','Familia Chávez · sedán plata'],['11:30','PCA-0874','Ing. Ramírez · SUV negra'],['15:00','PDC-6612','Sofía Lara · hatchback rojo']];
+let SEL=1,TOK=0,calls=0;const LOG={};const NEWAG=[];
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*(.+?)\*/g,'<b>$1</b>');
+const car=()=>CARS.find(c=>c.id===SEL);
+function photo(k,small){const h=small?130:150;const col={ing:'#9aa6b2',ase:'#c8d2dc',rep:'#b78b4e',lat:'#8d99a6',pin:'#5b8fd0',arm:'#5b8fd0',cal:'#3fa9c9',lis:'#2f6fa8'}[k]||'#9aa6b2';
+ const fender=k==='ing'||k==='ase'||k==='rep'?'<path d="M188 86 l18 -6 l10 10 l-6 14 z" fill="#5a6470"/><path d="M196 78 l6 22 M206 82 l-10 16" stroke="#333" stroke-width="2"/>':'';
+ const extra=k==='pin'?'<rect x="10" y="10" width="300" height="140" fill="#cfe1f5" opacity=".35"/><path d="M250 30 l30 -10 l4 12 l-30 10z" fill="#777"/><path d="M252 42 q-20 10 -40 30" stroke="#9fc3ea" stroke-width="10" opacity=".6" fill="none"/>':k==='rep'?'<rect x="230" y="96" width="60" height="34" rx="3" fill="#c79a5a"/><path d="M230 104 h60" stroke="#a37a3e" stroke-width="3"/>':k==='ase'?'<rect x="226" y="34" width="70" height="90" rx="6" fill="#fff" stroke="#c0c8d0"/><path d="M238 52 h46 M238 66 h46 M238 80 h30" stroke="#c0c8d0" stroke-width="5"/><circle cx="278" cy="106" r="9" fill="#1f9d6b"/>':k==='lis'?'<path d="M250 40 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-17 9 l4 -18 l-13 -12 l18 -2z" fill="#e8a317"/>':k==='cal'?'<g fill="#bfe6f2" opacity=".9"><circle cx="70" cy="50" r="8"/><circle cx="96" cy="40" r="6"/><circle cx="240" cy="44" r="7"/></g>':'';
+ return `<svg viewBox="0 0 320 ${h}" preserveAspectRatio="xMidYMid slice"><rect width="320" height="${h}" fill="#eef1f4"/><rect y="${h-34}" width="320" height="34" fill="#d5dbe1"/>${extra}<g transform="translate(40 ${h-110})"><path d="M10 70 l18 -34 q6 -10 20 -10 h110 q12 0 22 10 l28 26 h22 q14 0 14 14 v12 h-234z" fill="${col}"/><path d="M52 32 h52 v26 h-66z M112 32 h48 l24 26 h-72z" fill="#dfe9f3"/><circle cx="62" cy="88" r="18" fill="#2b2f35"/><circle cx="62" cy="88" r="7" fill="#9aa"/><circle cx="196" cy="88" r="18" fill="#2b2f35"/><circle cx="196" cy="88" r="7" fill="#9aa"/></g>${fender}</svg>`}
+function renderBoard(){$('board').innerHTML=COLS.map(([t,ix])=>{const cs=CARS.filter(c=>ix.includes(c.s));return `<div class="col"><h4>${t}<span>${cs.length}</span></h4>${cs.map(c=>`<button class="car ${c.id===SEL?'on':''}" onclick="pick(${c.id})"><b>${c.v.charAt(0).toUpperCase()+c.v.slice(1)}</b><span class="pl">${c.pl}</span><small><span class="dot ${c.w?'w':''}"></span>${ST[c.s][1]}</small><small>${c.n} · ${c.a}</small></button>`).join('')}</div>`}).join('')}
+function renderDet(){const c=car();$('dTitle').textContent=`${c.pl} · ${c.v}`;$('dSub').textContent=`${c.n} · asesor ${c.a} · ${c.d} · ejemplo`;
+ $('tl').innerHTML=ST.map(([k,n,ic],i)=>`<li class="${i<c.s?'done':i===c.s?'now':''}"><i></i>${ic} ${n}${i===c.s?'<small>Etapa actual</small>':''}</li>`).join('');
+ const k=ST[c.s][0];$('dPhoto').innerHTML=photo(k);$('dCap').textContent=`Foto de la etapa: ${ST[c.s][1]} (ilustración)`;
+ const last=c.s>=ST.length-1;$('adv').disabled=last;$('adv').textContent=last?'✓ Listo: el cliente agenda su entrega':`Avanzar a “${ST[c.s+1][1]}” y avisar →`}
+function renderAgenda(){const all=[...NEWAG.map(x=>({...x,nw:1})),...AG.map(([t,p,n])=>({t,p,n}))].sort((a,b)=>tmin(a.t)-tmin(b.t));
+ $('agenda').innerHTML=`<p class="s" style="margin-bottom:8px"><b>Hoy · viernes 4 de diciembre</b></p>`+all.map(x=>`<div class="slot ${x.nw?'nw':''}"><span class="t">${x.t}</span><span><b>${x.p}</b><span class="tg ${x.nw?'n':''}">${x.nw?'Nueva':'Ejemplo'}</span><small>${x.n}</small></span></div>`).join('');$('k3').textContent=all.length}
+const tmin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+function addEl(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('ms').appendChild(d);$('ms').scrollTop=1e6;return d}
+const now=()=>new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'});
+function bubble(m){if(m.sep)return addEl('dsep',m.sep);addEl('bm '+(m.me?'me':'bot'),(m.ph?`<span class="im">${photo(m.ph,1)}</span>`:'')+fmt(m.t)+`<span class="tm">${m.time||now()}${m.me?'':' ✓✓'}</span>`)}
+function history(c){if(!LOG[c.id]){const L=[{sep:'Mensajes anteriores'}];for(let i=0;i<=c.s;i++){const k=ST[i][0];L.push({t:MSG[k]({...c,f:c.n.split(' ')[0]}),ph:['ing','pin','lis'].includes(k)?k:null,time:'—'})}LOG[c.id]=L}return LOG[c.id]}
+function renderChat(){TOK++;$('ms').innerHTML='';const c=car();$('waSub').textContent=`Para: ${c.n} · ${c.pl}`;history(c).forEach(bubble);qr()}
+function qr(){const c=car();const L=c.s>=7&&!c.booked?[['🕘 Elegir hora de entrega',()=>pickSlot()],['¿Cómo va mi carro?',()=>status()]]:[['¿Cómo va mi carro?',()=>status()],['¿Cuándo estaría listo?',()=>eta()]];
+ $('qr').innerHTML=L.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');$('qr').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.i];me(x[0]);x[1]()})}
+function me(t){const m={me:1,t};LOG[SEL].push(m);bubble(m)}
+async function bot(t,ph){const tok=TOK;$('qr').innerHTML='';const ty=addEl('typ','<i></i><i></i><i></i>');await wait(800);ty.remove();if(tok!==TOK)return false;const m={t,ph};LOG[SEL].push(m);bubble(m);return true}
+async function status(){const c=car();if(await bot(`📍 *${c.pl}* está en *${ST[c.s][1].toLowerCase()}* (etapa ${c.s+1} de ${ST.length}).\n\nSu asesor es *${c.a}*. Le avisamos por aquí en cuanto avance.`))qr()}
+async function eta(){const c=car();if(await bot(`Le paso su pregunta a *${c.a}*, su asesor, para que le dé una fecha estimada aquí mismo 🙌\n\nMientras tanto, le avisamos de cada avance.`))qr()}
+async function pickSlot(){const c=car();if(!await bot('Estos son los horarios disponibles para hoy:'))return;
+ const S=['10:00','12:30','16:00','17:30'];$('qr').innerHTML=S.map(s=>`<button>${s}</button>`).join('');$('qr').querySelectorAll('button').forEach((b,i)=>b.onclick=async()=>{me(S[i]);c.booked=S[i];NEWAG.push({t:S[i],p:c.pl,n:`${c.n} · ${c.v}`});renderAgenda();
+  if(await bot(`✅ ¡Listo! Su entrega quedó agendada *hoy a las ${S[i]}*.\n\nTraiga su cédula y, si aplica, el documento de la aseguradora. *${c.a}* le estará esperando.`))qr();
+  document.querySelector('.agenda').scrollIntoView({behavior:'smooth',block:'center'})})}
+async function advance(){const c=car();if(c.s>=ST.length-1)return;c.s++;const k=ST[c.s][0];renderBoard();renderDet();
+ const p=$('wPhoto').checked&&k!=='ase'?k:null;$('k2').textContent=+$('k2').textContent+1;
+ if(innerWidth<980)document.querySelector('.phone').scrollIntoView({behavior:'smooth',block:'center'});
+ if(!LOG[c.id].some(m=>m.sep==='Hoy')){const s={sep:'Hoy'};LOG[c.id].push(s);bubble(s)}
+ await bot(MSG[k]({...c,f:c.n.split(' ')[0]}),p);qr()}
+function pick(id){SEL=id;renderBoard();renderDet();renderChat()}
+renderBoard();renderDet();renderAgenda();renderChat();
+</script>
+</body>
+</html>
