@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Sarinbuana · Bungalow guide on WhatsApp (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22301f;--muted:#66735f;--line:#dde5d4;--bg:#f2f5ec;--paper:#fbfcf7;--moss:#3f6b3a;--moss2:#6c9a4f;--earth:#9a6b3f;--warn:#b5651d;--sh:0 16px 34px -22px rgba(40,70,35,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Nunito Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;padding-bottom:24px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.demobar{background:#1e2b1b;color:#dbe8cf;font-size:11.5px;padding:7px 14px;text-align:center;line-height:1.35}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0}
+header svg{width:42px;height:42px;flex:none}
+header b{font-family:Lora,serif;font-size:21px;display:block;line-height:1}
+header small{color:var(--muted);font-size:12px}
+.lang{margin-left:auto;white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}
+.lang span{opacity:.4}.lang span.on{opacity:1;color:var(--moss)}
+.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}.grid>*{min-width:0}
+@media(min-width:940px){.grid{grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"a b" "c b";align-items:start}.ga{grid-area:a}.gb{grid-area:b;position:sticky;top:14px}.gc{grid-area:c}}
+.eb{display:inline-block;font-size:12px;font-weight:800;color:var(--moss);background:#e3eed8;padding:5px 11px;border-radius:999px}
+h1{font-family:Lora,serif;font-weight:700;font-size:clamp(30px,5.6vw,46px);line-height:1.08;margin:12px 0 10px}
+h1 em{font-style:normal;color:var(--moss2)}
+.lead{color:var(--muted);font-size:15.5px;max-width:580px}
+.rules{display:grid;gap:10px;margin:16px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.rules div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.rules b{display:block;color:var(--ink);font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:16px;margin-bottom:16px}
+.card h3{font-family:Lora,serif;font-size:20px}.card .s{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+.bgs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.bg{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;font-size:12.8px}
+.bg b{font-size:14px;display:block}
+.bg small{color:var(--muted);display:block}
+.bg .fl{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;margin-top:5px;margin-right:4px}
+.fl.off{background:#fdecd9;color:var(--warn)}.fl.pv{background:#fde4e0;color:#a3412f}.fl.ok{background:#e3eed8;color:var(--moss)}.fl.tbc{background:#eef0ea;color:#6b7464}
+.ld{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;font-size:13px;background:#fff}
+.ld.nw{background:#f4f9ec;border-color:var(--moss2);box-shadow:0 0 0 3px #e3eed8}
+.ld .m{flex:1;min-width:0}.ld small{display:block;color:var(--muted);font-size:11.8px}
+.tg{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase;background:#eef0ea;color:#6b7464;margin-left:4px;vertical-align:1px}
+.tg.n{background:var(--moss);color:#fff}
+.sug{flex:none;font-size:12px;font-weight:800;color:var(--moss);background:#e3eed8;border-radius:10px;padding:6px 9px;text-align:center}
+/* phone */
+.phone{background:#fff;border-radius:30px;box-shadow:0 30px 60px -28px rgba(20,40,20,.55);border:8px solid #1d2a1b;overflow:hidden;max-width:400px;margin:0 auto}
+.wah{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;background:#075e54}
+.wah .av{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.wah b{display:block;font-size:14px}.wah small{font-size:11px;opacity:.85}
+.ms{height:480px;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:7px;background:#ece5dd;scroll-behavior:smooth}
+.bm{max-width:88%;padding:8px 10px 6px;border-radius:14px;font-size:13.2px;white-space:pre-wrap;word-wrap:break-word;animation:in .3s;flex:none;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.bm.bot{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.bm.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:4px}
+.bm .tm{display:block;text-align:right;font-size:10.5px;color:#7a8a8f;margin-top:2px}
+.rec{display:block;margin-top:6px;border:1px solid #e3e8dd;border-radius:12px;overflow:hidden;white-space:normal;background:#fbfcf7}
+.rec .hd{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#eef4e6}
+.rec .hd b{font-size:13.5px}.rec .hd span{margin-left:auto;font-size:10px;font-weight:800;color:var(--moss)}
+.rec .bd{padding:7px 10px;font-size:12.3px;color:#4a5745}
+.rec .warn{display:block;margin-top:5px;background:#fdf1e3;color:#8a4b12;border-radius:8px;padding:6px 8px;font-size:12px}
+.typ{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:4px;flex:none}
+.typ i{width:6px;height:6px;border-radius:50%;background:#9aa;animation:bl 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{transform:translateY(-4px);opacity:.5}}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:1px solid #eee;background:#fafafa;min-height:48px}
+.qr button{border:1.5px solid var(--moss2);color:var(--moss);background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.again{display:block;margin:10px auto 0;font-size:12.5px;font-weight:800;color:var(--moss);text-decoration:underline}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:24px 16px 0;max-width:820px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="demobar" data-t="demobar"></div>
+<div class="wrap">
+<header>
+  <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#3f6b3a"/><path d="M6 30 L17 14 L23 22 L28 16 L36 30Z" fill="#6c9a4f"/><path d="M14 30 V22 L18 19 L22 22 V30Z" fill="#9a6b3f"/><path d="M12.5 22.5 L18 18 L23.5 22.5" stroke="#e8d8b8" stroke-width="1.6" fill="none"/></svg>
+  <div><b>Sarinbuana Eco Lodge</b><small data-t="sub"></small></div>
+  <button class="lang" onclick="toggleLang()"><span id="lId" class="on">ID</span> · <span id="lEn">EN</span></button>
+</header>
+<div class="grid">
+  <div class="ga">
+    <span class="eb" data-t="eb"></span>
+    <h1 data-h="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="rules" id="rules"></div>
+  </div>
+  <div class="gb">
+    <div class="phone">
+      <div class="wah"><span class="av"><svg viewBox="0 0 42 42" width="28" height="28"><path d="M6 30 L17 14 L23 22 L28 16 L36 30Z" fill="#3f6b3a"/><path d="M14 30 V22 L18 19 L22 22 V30Z" fill="#9a6b3f"/></svg></span><span><b>Sarinbuana Eco Lodge</b><small data-t="wa"></small></span></div>
+      <div class="ms" id="ms"></div>
+      <div class="qr" id="qr"></div>
+    </div>
+    <button class="again" onclick="start()" data-t="again"></button>
+    <p class="note" data-t="tryNote"></p>
+  </div>
+  <div class="gc">
+    <div class="card"><h3 data-t="bgT"></h3><p class="s" data-t="bgS"></p><div class="bgs" id="bgs"></div></div>
+    <div class="card"><h3 data-t="ldT"></h3><p class="s" data-t="ldS"></p><div id="lds"></div></div>
+  </div>
+</div>
+<p class="foot" data-t="foot"></p>
+</div>
+<script>
+/* Fuentes públicas: Monkey (teca javanesa de 90 años, poca privacidad según el propio lodge), Orchid, Rumah Manis (1–2 personas, Fairmoove), Tree House (2 pisos, 2–5 personas, i-escape),
+   Jungle, Cosy View; fuera de la propiedad: Senanga Rainforest Cabin y Rimbah Home. Capacidades no publicadas y TODOS los precios/niveles: EJEMPLO / por confirmar. */
+const B=[
+ {id:'orchid',n:'Orchid',cap:2,tier:2,priv:1,off:0,id_d:'Paling tinggi di bukit, cocok untuk melihat burung dari beranda.',en_d:'Highest on the hill, great for bird-watching from the veranda.'},
+ {id:'manis',n:'Rumah Manis',cap:2,tier:2,priv:1,off:0,id_d:'Luas, dengan pemandangan hutan. Untuk 1–2 orang.',en_d:'Spacious, with forest views. For 1–2 guests.'},
+ {id:'tree',n:'Tree House',cap:5,tier:3,priv:1,off:0,id_d:'Dua lantai dari kayu lokal dan bambu, untuk 2–5 orang, pemandangan ke Batukaru.',en_d:'Two storeys of local timber and bamboo, for 2–5 guests, views to Batukaru.'},
+ {id:'jungle',n:'Jungle',cap:2,tier:1,priv:1,off:0,tbc:1,id_d:'Di tengah hutan. Kapasitas dikonfirmasi tim.',en_d:'Set in the forest. Capacity confirmed by the team.'},
+ {id:'cosy',n:'Cosy View',cap:2,tier:1,priv:1,off:0,tbc:1,id_d:'Hangat dengan pemandangan. Kapasitas dikonfirmasi tim.',en_d:'Cosy, with a view. Capacity confirmed by the team.'},
+ {id:'monkey',n:'Monkey',cap:2,tier:1,priv:0,off:0,id_d:'Rumah kayu jati Jawa berukir berumur 90 tahun. Unik, tapi kurang privat.',en_d:'A 90-year-old hand-carved Javanese teak house. Unique, but not very private.'},
+ {id:'senanga',n:'Senanga Rainforest Cabin',cap:2,tier:2,priv:1,off:1,tbc:1,id_d:'Kabin di hutan hujan, di luar properti utama.',en_d:'A rainforest cabin, outside the main property.'},
+ {id:'rimbah',n:'Rimbah Home',cap:4,tier:3,priv:1,off:1,tbc:1,id_d:'Rumah di luar properti utama, cocok untuk yang ingin lebih sendiri.',en_d:'A home outside the main property, for those who want more space to themselves.'}];
+const TX={
+id:{demobar:"Demo DevHorse untuk Sarinbuana Eco Lodge · Nama bungalow dan aturannya dari info publik · Harga, kapasitas yang belum dipublikasi, dan percakapan adalah contoh · Pesan WhatsApp disimulasikan",
+sub:"Lereng Gunung Batukaru · 700 m · Tabanan, Bali",eb:"💬 Panduan bungalow di WhatsApp",h1:"Tamu bertanya, <em>panduan menyarankan bungalow yang pas.</em>",
+lead:"Panduan bertanya jumlah orang, seberapa penting privasi, dan anggaran, lalu menyarankan bungalow yang cocok. Monkey tidak disarankan untuk yang mencari privasi, dan bungalow di luar properti dijelaskan dengan jelas. Coba sebagai tamu di sebelah kanan.",
+rules:[["🐒 Monkey + privasi","Kalau tamu bilang privasi penting, Monkey tidak disarankan, dan alasannya dijelaskan dengan jujur."],["📍 Di luar properti","Senanga dan Rimbah Home selalu diberi tanda dan penjelasan sebelum tamu memilih."],["👥 Grup","Untuk 3–5 orang: Tree House. Lebih dari itu: gabungan bungalow, dikonfirmasi tim."]],
+wa:"Akun bisnis · online",again:"↺ Mulai lagi sebagai tamu baru",tryNote:"Coba jawab: berdua, privasi penting, anggaran menengah. Lalu coba grup 4 orang.",
+bgT:"Aturan per bungalow",bgS:"Yang dipakai panduan untuk memilih. Kapasitas bertanda “konfirmasi” dan semua tingkat harga adalah contoh.",
+ldT:"Permintaan yang masuk",ldS:"Tim melihat siapa yang bertanya, apa yang dicari, dan bungalow yang disarankan.",
+off:"Di luar properti",nopriv:"Kurang privat",privok:"Privat",tbc:"Kapasitas: konfirmasi",upto:"sampai {n} orang",tier:["","Hemat","Menengah","Premium"],ex:"Contoh",nw:"Baru",
+foot:"Demo dibuat oleh DevHorse sebagai usulan untuk Sarinbuana Eco Lodge. Nama bungalow, catatan Monkey (jati Jawa berukir 90 tahun, kurang privat), dua bungalow di luar properti, Tree House untuk 2–5 orang, restoran dengan hasil kebun permakultur, yoga di bale, trekking, kelas memasak, sauna kayu bakar, dan kolam sungai dari info publik. Jarak, kapasitas yang belum dipublikasi, tingkat harga, dan percakapan adalah contoh."},
+en:{demobar:"DevHorse demo for Sarinbuana Eco Lodge · Bungalow names and rules from public info · Prices, unpublished capacities and chats are samples · WhatsApp messages simulated",
+sub:"Slopes of Mount Batukaru · 700 m · Tabanan, Bali",eb:"💬 Bungalow guide on WhatsApp",h1:"Guests ask, <em>the guide suggests the right bungalow.</em>",
+lead:"The guide asks how many people, how much privacy matters and the budget, then suggests the bungalow that fits. Monkey is never suggested to someone who wants privacy, and the off-property bungalows are clearly explained. Try it as a guest on the right.",
+rules:[["🐒 Monkey + privacy","If privacy matters, Monkey isn't suggested, and the guide honestly says why."],["📍 Off the property","Senanga and Rimbah Home are always flagged and explained before the guest chooses."],["👥 Groups","For 3–5 people: Tree House. Bigger groups: a mix of bungalows, confirmed by the team."]],
+wa:"Business account · online",again:"↺ Start again as a new guest",tryNote:"Try: two of us, privacy matters, mid budget. Then try a group of 4.",
+bgT:"Rules per bungalow",bgS:"What the guide uses to choose. Capacities marked “confirm” and all price levels are samples.",
+ldT:"Incoming requests",ldS:"The team sees who asked, what they're looking for and the suggested bungalow.",
+off:"Off the property",nopriv:"Not very private",privok:"Private",tbc:"Capacity: confirm",upto:"up to {n} guests",tier:["","Budget","Mid","Premium"],ex:"Sample",nw:"New",
+foot:"Demo created by DevHorse as a proposal for Sarinbuana Eco Lodge. Bungalow names, the Monkey note (90-year-old carved Javanese teak, not very private), the two off-property bungalows, Tree House for 2–5 guests, the permaculture garden restaurant, bale yoga, treks, cooking classes, wood-fired sauna and river pools come from public info. Distances, unpublished capacities, price levels and chats are samples."}};
+const C={
+id:{hi:"Halo! 🌿 Terima kasih sudah menghubungi *Sarinbuana Eco Lodge*, di lereng Gunung Batukaru.\n\nSaya bantu memilih bungalow yang pas. Untuk berapa orang?",g:["👤 1 orang","👥 2 orang","👨‍👩‍👧 3–5 orang","🧑‍🤝‍🧑 6+ orang"],
+pq:"Seberapa penting privasi untuk Anda?",p:["🤫 Sangat penting","🙂 Tidak masalah"],
+bq:"Anggaran per malam kira-kira?",b:["💚 Hemat","💛 Menengah","🧡 Premium"],
+oq:"Satu lagi: Senanga Rainforest Cabin dan Rimbah Home ada *di luar properti utama* (bukan di area lodge, restoran, dan kolam). Apakah itu tidak masalah?",o:["👍 Tidak masalah","🏡 Saya mau di dalam lodge"],
+rec:"Berdasarkan jawaban Anda, ini saran saya 👇",alt:"Pilihan lain:",
+mk:"🐒 Saya *tidak menyarankan Monkey*: rumah jati 90 tahun itu sangat unik, tapi kurang privat. Karena privasi penting bagi Anda, pilihan di atas lebih cocok.",
+offw:"📍 *Di luar properti utama.* Lokasinya terpisah dari lodge; untuk makan di restoran, kolam, dan yoga, Anda perlu berjalan atau diantar. Tim menjelaskan jarak dan cara ke sana.",
+big:"Untuk 6 orang atau lebih, biasanya kami gabungkan beberapa bungalow (misalnya Tree House + Rumah Manis). Tim akan menyusun pilihan dan harganya untuk Anda.",
+end:"Mau saya teruskan ke tim untuk cek tanggal dan harga?",e:["✅ Ya, cek tanggal","🔁 Coba jawaban lain"],
+dq:"Tanggal berapa Anda datang dan berapa malam?",d:["20 Des · 3 malam","27 Des · 2 malam","Januari · 4 malam"],
+done:"✅ Terima kasih! Tim kami akan cek ketersediaan dan harga, lalu membalas di chat ini.\n\nSementara itu: restoran kami memakai hasil kebun permakultur, dengan pilihan vegan, raw, dan bebas gluten 🥗",price:"Harga dikonfirmasi tim",cap:"sampai {n} orang",capT:"kapasitas dikonfirmasi"},
+en:{hi:"Hi! 🌿 Thanks for contacting *Sarinbuana Eco Lodge*, on the slopes of Mount Batukaru.\n\nI'll help you choose the right bungalow. How many people?",g:["👤 1 person","👥 2 people","👨‍👩‍👧 3–5 people","🧑‍🤝‍🧑 6+ people"],
+pq:"How important is privacy for you?",p:["🤫 Very important","🙂 Doesn't matter"],
+bq:"Roughly what budget per night?",b:["💚 Budget","💛 Mid","🧡 Premium"],
+oq:"One more thing: Senanga Rainforest Cabin and Rimbah Home are *outside the main property* (away from the lodge, restaurant and pools). Is that OK for you?",o:["👍 That's fine","🏡 I'd rather stay at the lodge"],
+rec:"Based on your answers, here's my suggestion 👇",alt:"Other options:",
+mk:"🐒 I *don't recommend Monkey* for you: the 90-year-old teak house is very special, but it isn't very private. Since privacy matters to you, the option above fits better.",
+offw:"📍 *Outside the main property.* It's separate from the lodge; for meals at the restaurant, the pools and yoga you'll walk or be driven over. The team explains the distance and how to get there.",
+big:"For 6 or more people we usually combine bungalows (for example Tree House + Rumah Manis). The team will put together options and prices for you.",
+end:"Shall I pass this to the team to check dates and prices?",e:["✅ Yes, check dates","🔁 Try other answers"],
+dq:"When are you arriving, and for how many nights?",d:["20 Dec · 3 nights","27 Dec · 2 nights","January · 4 nights"],
+done:"✅ Thank you! Our team will check availability and prices and reply in this chat.\n\nMeanwhile: our restaurant uses produce from our permaculture garden, with vegan, raw and gluten-free options 🥗",price:"Price confirmed by the team",cap:"up to {n} guests",capT:"capacity to confirm"}};
+let L='id',TOK=0,A={};const LEADS=[];
+const SAMPLES=[{n:'Lena & Tom',c:'🇩🇪',g:'2',p:1,b:2,s:'Rumah Manis',w:{id:'2 jam lalu',en:'2 h ago'}},{n:'Kaito F.',c:'🇯🇵',g:'1',p:0,b:1,s:'Monkey',w:{id:'kemarin',en:'yesterday'}},{n:'Familie de Vries',c:'🇳🇱',g:'4',p:1,b:3,s:'Tree House',w:{id:'kemarin',en:'yesterday'}}];
+const $=id=>document.getElementById(id);
+const t=k=>TX[L][k];const c=k=>C[L][k];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*(.+?)\*/g,'<b>$1</b>');
+const now=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+function statics(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t(e.dataset.h));
+ $('lId').className=L==='id'?'on':'';$('lEn').className=L==='en'?'on':'';
+ $('rules').innerHTML=t('rules').map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+ $('bgs').innerHTML=B.map(x=>`<div class="bg"><b>${x.n}</b><small>${x[L+'_d']}</small><span class="fl ${x.tbc?'tbc':'ok'}">${x.tbc?t('tbc'):t('upto').replace('{n}',x.cap)}</span>${x.off?`<span class="fl off">📍 ${t('off')}</span>`:''}<span class="fl ${x.priv?'ok':'pv'}">${x.priv?t('privok'):'🐒 '+t('nopriv')}</span><span class="fl tbc">${t('tier')[x.tier]} · ${t('ex')}</span></div>`).join('');
+ leads()}
+function leads(){const all=[...LEADS,...SAMPLES];$('lds').innerHTML=all.map(x=>`<div class="ld ${x.nw?'nw':''}"><span style="font-size:20px">${x.c}</span><span class="m"><b>${x.n}</b><span class="tg ${x.nw?'n':''}">${x.nw?t('nw'):t('ex')}</span><small>👥 ${x.g} · ${x.p?(L==='id'?'🤫 privasi':'🤫 privacy'):'🙂'} · ${t('tier')[x.b]}${x.d?' · 📅 '+x.d:''} · ${x.w[L]||x.w}</small></span><span class="sug">→ ${x.s}</span></div>`).join('')}
+function addEl(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('ms').appendChild(d);$('ms').scrollTop=1e6;return d}
+async function bot(txt,extra,tok){const ty=addEl('typ','<i></i><i></i><i></i>');await wait(Math.min(1000,450+txt.length*1.5));ty.remove();if(tok!==TOK)return false;addEl('bm bot',fmt(txt)+(extra||'')+`<span class="tm">${now()}</span>`);return true}
+function me(txt){addEl('bm me',fmt(txt)+`<span class="tm">${now()} ✓✓</span>`)}
+function ask(list,fn){$('qr').innerHTML=list.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('');$('qr').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$('qr').innerHTML='';me(list[i]);fn(i)})}
+async function start(){const tok=++TOK;A={};$('ms').innerHTML='';$('qr').innerHTML='';if(!await bot(c('hi'),'',tok))return;ask(c('g'),i=>{A.g=i;q2(tok)})}
+async function q2(tok){if(!await bot(c('pq'),'',tok))return;ask(c('p'),i=>{A.p=i===0;q3(tok)})}
+async function q3(tok){if(!await bot(c('bq'),'',tok))return;ask(c('b'),i=>{A.b=i+1;A.p&&A.g<2?q4(tok):result(tok)})}
+async function q4(tok){if(!await bot(c('oq'),'',tok))return;ask(c('o'),i=>{A.off=i===0;result(tok)})}
+function card(x){return `<span class="rec"><span class="hd"><b>🏡 ${x.n}</b><span>${t('tier')[x.tier]} · ${t('ex')}</span></span><span class="bd">${x[L+'_d']}<br><small>👥 ${x.tbc?c('capT'):c('cap').replace('{n}',x.cap)} · 💬 ${c('price')}</small>${x.off?`<span class="warn">${fmt(c('offw'))}</span>`:''}</span></span>`}
+function pick(){const need=[1,2,4,6][A.g];let cand=B.filter(x=>x.cap>=Math.min(need,5));
+ if(A.p)cand=cand.filter(x=>x.priv);if(A.off===false)cand=cand.filter(x=>!x.off);
+ cand.sort((a,b)=>Math.abs(a.tier-A.b)-Math.abs(b.tier-A.b)||(a.off-b.off)||(b.tbc?-1:0));return cand}
+async function result(tok){if(A.g===3){if(!await bot(c('big'),'',tok))return;return after(tok,'Tree House + Rumah Manis')}
+ const cand=pick();const top=cand[0],alt=cand.slice(1,3);
+ if(!await bot(c('rec'),card(top),tok))return;
+ if(alt.length&&!await bot(c('alt'),alt.map(card).join(''),tok))return;
+ if(A.p&&!await bot(c('mk'),'',tok))return;
+ after(tok,top.n)}
+async function after(tok,sug){A.s=sug;if(!await bot(c('end'),'',tok))return;ask(c('e'),async i=>{if(i===1)return start();if(!await bot(c('dq'),'',tok))return;ask(c('d'),async j=>{A.d=c('d')[j];
+ LEADS.forEach(x=>x.nw=0);LEADS.unshift({n:L==='id'?'Tamu baru':'New guest',c:'💬',g:['1','2','3–5','6+'][A.g],p:A.p?1:0,b:A.b,s:sug,d:A.d,w:{id:'baru saja',en:'just now'},nw:1});leads();
+ await bot(c('done'),'',tok)})})}
+function toggleLang(){L=L==='id'?'en':'id';statics();start()}
+statics();start();
+</script>
+</body>
+</html>
