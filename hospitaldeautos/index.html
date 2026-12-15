@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Hospital de Autos · Avisos de reparación por WhatsApp (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#18202a;--muted:#5d6975;--line:#e2e6ea;--bg:#f4f5f7;--card:#fff;--pri:#b3261e;--pri2:#d33a2c;--nav:#1d2f4a;--acc:#f0a31a;--ok:#1f9d6b;--warn:#d9822b;--wa:#075e54;--sh:0 16px 34px -22px rgba(20,30,50,.42)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden;padding-bottom:24px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit}
+.demobar{background:#14181f;color:#dde3ea;font-size:11.5px;padding:7px 14px;text-align:center;line-height:1.35}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0;flex-wrap:wrap}
+header .lg{width:42px;height:42px;border-radius:12px;background:var(--pri);display:grid;place-items:center;flex:none}
+header b{font-size:18px;display:block;line-height:1.1}
+header small{color:var(--muted);font-size:12px}
+header .chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+header .chips span{font-size:11.5px;font-weight:800;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.hero{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}}
+h1{font-size:clamp(27px,4.4vw,42px);line-height:1.07;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--pri)}
+.lead{color:var(--muted);font-size:15px;margin-top:8px;max-width:640px}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kp div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px}
+.kp b{display:block;font-size:24px;font-weight:800}.kp small{font-size:11.5px;color:var(--muted);font-weight:600}
+.kp div.hl{background:var(--nav);color:#fff;border:0}.kp div.hl small{color:#c9d5e6}
+.kp div.al{background:#fff6e8;border-color:#f3cf8f}
+.main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.main>*{min-width:0}
+@media(min-width:1000px){.main{grid-template-columns:minmax(0,1fr) 392px;align-items:start}.side{position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:16px;margin-bottom:16px}
+.card h3{font-size:17px}.card .s{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
+.pill{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;background:#fff}.pill.on{border-color:var(--nav);background:#e9eef6;color:var(--nav)}
+.board{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(158px,1fr));overflow-x:auto;padding-bottom:4px}
+.col{background:#f4f6f8;border-radius:14px;padding:8px;min-width:158px}
+.col h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin:2px 4px 8px;display:flex;justify-content:space-between}
+.car{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 9px;margin-bottom:7px;font-size:12.5px}
+.car.on{border-color:var(--pri);box-shadow:0 0 0 3px #f8dcd8}
+.car b{font-size:13px;display:block}
+.car small{display:block;color:var(--muted);font-size:11.3px}
+.car .pl{display:inline-block;font-size:10.5px;font-weight:800;background:#eef1f5;border-radius:5px;padding:1px 5px;margin-top:3px;letter-spacing:.5px}
+.car .ty{display:inline-block;font-size:10px;font-weight:800;border-radius:5px;padding:1px 5px;margin:3px 0 0 4px}
+.ty.as{background:#e6eefb;color:#23467a}.ty.pa{background:#eef1f5;color:#56616d}.ty.ex{background:#fff1d6;color:#8a5a00}
+.car .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:4px}
+.car .dot.w{background:var(--warn)}
+.det{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.det{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tl{list-style:none;position:relative}
+.tl li{position:relative;padding:0 0 11px 26px;font-size:13px;color:var(--muted)}
+.tl li:before{content:"";position:absolute;left:7px;top:16px;bottom:-2px;width:2px;background:#e3e7eb}
+.tl li:last-child:before{display:none}
+.tl li i{position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;border:2px solid #cfd6de;background:#fff}
+.tl li.done{color:var(--ink)}.tl li.done i{background:var(--ok);border-color:var(--ok)}
+.tl li.now{color:var(--ink);font-weight:700}.tl li.now i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 4px #fdefd0}
+.tl small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.ph{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f4f6f8}
+.ph svg{display:block;width:100%;height:150px}
+.ph span{display:block;font-size:11.5px;color:var(--muted);padding:6px 9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--pri);color:#fff;font-weight:800;padding:12px 16px;border-radius:12px;font-size:14px;width:100%;margin-top:10px;text-align:center}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.g{background:#eef1f5;color:var(--ink)}
+.btn.n{background:var(--nav)}
+.tgl{display:flex;align-items:center;gap:8px;font-size:12.5px;margin-top:10px;color:var(--muted)}
+.info{font-size:12px;background:#f4f6f8;border-radius:10px;padding:8px 10px;color:var(--muted);margin-top:8px}
+.info b{color:var(--ink)}
+.inbox .it{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;font-size:13px}
+.inbox .it.nw{background:#fff7e6;border-color:#f3c76b;box-shadow:0 0 0 3px #fdefd0}
+.inbox .ic{width:34px;height:34px;border-radius:10px;background:#eef1f5;display:grid;place-items:center;font-size:17px;flex:none}
+.inbox .th{width:64px;height:44px;border-radius:8px;overflow:hidden;flex:none;border:1px solid var(--line)}
+.inbox .th svg,.inbox .th img{display:block;width:100%;height:100%;object-fit:cover}
+.inbox small{display:block;color:var(--muted);font-size:11.7px}
+.inbox .bd{flex:1;min-width:0}
+.inbox .go{margin-top:6px;font-size:12px;font-weight:800;color:var(--pri);border:1.5px solid #efc3be;border-radius:999px;padding:4px 10px;background:#fff}
+.inbox .go.ok{color:var(--ok);border-color:#bfe6d4}
+.agenda .slot{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:7px;font-size:13px}
+.agenda .slot.nw{background:#fff7e6;border-color:#f3c76b;box-shadow:0 0 0 3px #fdefd0}
+.agenda .t{width:92px;font-weight:800;flex:none;font-size:12.5px}
+.agenda small{display:block;color:var(--muted);font-size:11.5px}
+.tg{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase;background:#eef1f5;color:#6c7783;margin-left:4px;vertical-align:1px}
+.tg.n{background:var(--acc);color:#3a2600}
+/* phone */
+.mtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 auto 10px;max-width:390px}
+.mtabs button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 8px;font-size:12.5px;font-weight:800;line-height:1.2}
+.mtabs button small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.mtabs button.on{border-color:var(--pri);background:#fdeeec;color:var(--pri)}
+.phone{background:#fff;border-radius:30px;box-shadow:0 30px 60px -28px rgba(10,20,40,.55);border:8px solid #181e26;overflow:hidden;max-width:390px;margin:0 auto}
+.wah{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;background:var(--wa)}
+.wah .av{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.wah b{display:block;font-size:14px}.wah small{font-size:11px;opacity:.85}
+.ms{height:450px;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:7px;background:#ece5dd;scroll-behavior:smooth}
+.bm{max-width:88%;padding:8px 10px 6px;border-radius:14px;font-size:13.2px;white-space:pre-wrap;word-wrap:break-word;animation:in .3s;flex:none;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.bm.bot{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.bm.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:4px}
+.bm .tm{display:block;text-align:right;font-size:10.5px;color:#7a8a8f;margin-top:2px}
+.bm .im{display:block;margin:-2px -4px 6px;border-radius:10px;overflow:hidden;white-space:normal}
+.bm .im svg{display:block;width:100%;height:130px}
+.bm .im2{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:-2px -4px 6px;border-radius:10px;overflow:hidden;white-space:normal}
+.bm .im2 svg{display:block;width:100%;height:96px}
+.bm .sum{display:block;white-space:normal;background:#f6f8fa;border:1px solid #e3e7eb;border-radius:10px;padding:8px 10px;margin:6px 0 2px;font-size:12.5px}
+.bm .sum b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--pri);margin-bottom:4px}
+.bm .sum span{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed #dde2e7;padding:3px 0}
+.bm .sum span:first-of-type{border-top:0}
+.bm .sum em{font-style:normal;color:var(--muted)}
+.dsep{align-self:center;font-size:10.5px;font-weight:800;color:#6d7b7e;background:rgba(255,255,255,.88);padding:3px 9px;border-radius:8px;text-transform:uppercase;flex:none}
+.typ{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:4px;flex:none}
+.typ i{width:6px;height:6px;border-radius:50%;background:#9aa;animation:bl 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{transform:translateY(-4px);opacity:.5}}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 4px;background:#fafafa;border-top:1px solid #eee;min-height:44px}
+.qr button{border:1.5px solid #e4a59f;color:var(--pri);background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.inb{display:flex;gap:6px;align-items:center;padding:6px 8px 9px;background:#fafafa}
+.inb input[type=text]{flex:1;min-width:0;border:1px solid #dde2e6;border-radius:999px;padding:9px 13px;font-size:13.5px;outline:none;background:#fff}
+.inb .ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:16px}
+.inb .snd{background:var(--wa);color:#fff}
+.inb .att{background:#fff;border:1px solid #dde2e6;cursor:pointer}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.how{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.how div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.how b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.facts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));list-style:none}
+.facts li{font-size:13px;background:#f6f7f9;border-radius:12px;padding:9px 11px}
+.facts li b{display:block}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:22px 16px 0;max-width:900px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="demobar">Demo de DevHorse para Hospital de Autos (Machala) · Servicios, horario y contactos tomados de su página web · Vehículos, clientes, fotos y fechas de ejemplo · Fotos ilustradas · Mensajes de WhatsApp simulados</div>
+<div class="wrap">
+<header>
+  <span class="lg"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 16l2-6h14l2 6v3h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3z" fill="#fff"/><path d="M10.6 3h2.8v2.2h2.2V8h-2.2v2.2h-2.8V8H8.4V5.2h2.2z" fill="#fff"/></svg></span>
+  <div><b>Hospital de Autos</b><small>Centro de colisiones · Av. de Las Palmeras, Machala</small></div>
+  <div class="chips"><span>🚚 Grúa gratis en Machala</span><span>🛡️ Convenios con aseguradoras</span></div>
+</header>
+<div class="hero">
+  <div>
+    <h1>Que el cliente sepa cómo va su carro <em>sin tener que llamar.</em></h1>
+    <p class="lead">Ustedes ya toman fotos al recibir el carro. Con esto, cada vez que avanzan una etapa, el cliente recibe un aviso por WhatsApp con foto. Cuando el carro está listo, elige si lo retira en el taller o se lo llevan a domicilio. Y quien acaba de chocar, a cualquier hora, recibe respuesta y deja su pedido de grúa o avalúo listo para el equipo.</p>
+  </div>
+  <div class="kp">
+    <div><b id="k1">7</b><small>vehículos en taller</small></div>
+    <div><b id="k2">31</b><small>avisos enviados esta semana</small></div>
+    <div class="al"><b id="k3">2</b><small>esperando aprobación</small></div>
+    <div class="hl"><b id="k4">0</b><small>nuevos contactos hoy</small></div>
+  </div>
+</div>
+<div class="main">
+  <div>
+    <div class="card">
+      <h3>Tablero del taller</h3>
+      <div class="pills" id="flt"></div>
+      <p class="s">Toque un vehículo para ver su avance y lo que recibe el cliente en su WhatsApp. Todos son de ejemplo.</p>
+      <div class="board" id="board"></div>
+    </div>
+    <div class="card" id="detc">
+      <div class="det">
+        <div><h3 id="dTitle"></h3><p class="s" id="dSub"></p><ul class="tl" id="tl"></ul></div>
+        <div>
+          <div class="ph"><div id="dPhoto"></div><span id="dCap"></span></div>
+          <label class="tgl"><input type="checkbox" id="wPhoto" checked> Adjuntar foto de la etapa al aviso</label>
+          <label class="btn g" style="cursor:pointer">📷 Tomar o subir foto desde el celular<input type="file" accept="image/*" capture="environment" id="upl" hidden onchange="upl(this)"></label>
+          <p class="note" id="uplN" style="text-align:left;margin-top:6px"></p>
+          <button class="btn" id="adv" onclick="advance()"></button>
+          <div class="info" id="dInfo"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card inbox" id="inboxc"><h3>📥 Bandeja del equipo</h3><p class="s">Lo que el asistente no resuelve solo llega aquí, con la conversación y las fotos. Ustedes responden en el mismo chat.</p><div id="inbox"></div></div>
+    <div class="card agenda" id="agc"><h3>📅 Entregas agendadas</h3><p class="s">El cliente elige el día, la hora y si retira en el taller o se lo llevan a domicilio.</p><div id="agenda"></div></div>
+  </div>
+  <div class="side" id="side">
+    <div class="mtabs"><button id="mt1" onclick="mode('c')">🚗 Cliente en reparación<small>Avisos de su carro</small></button><button id="mt2" onclick="mode('l')">💥 Acaba de chocar<small>Grúa, avalúo, seguros</small></button></div>
+    <div class="phone">
+      <div class="wah"><span class="av"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 16l2-6h14l2 6v3h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3z" fill="#b3261e"/><path d="M10.6 3h2.8v2.2h2.2V8h-2.2v2.2h-2.8V8H8.4V5.2h2.2z" fill="#b3261e"/></svg></span><span><b>Hospital de Autos</b><small id="waSub">Cuenta de empresa</small></span></div>
+      <div class="ms" id="ms"></div>
+      <div class="qr" id="qr"></div>
+      <form class="inb" id="inbf" onsubmit="event.preventDefault();send()"><label class="ib att" title="Adjuntar foto">📎<input type="file" accept="image/*" id="att" hidden onchange="attach(this)"></label><input type="text" id="inp" placeholder="Escriba un mensaje" autocomplete="off"><button class="ib snd" type="submit" aria-label="Enviar">➤</button></form>
+    </div>
+    <p class="note" id="pnote"></p>
+  </div>
+</div>
+<div class="card" style="margin-top:4px"><h3>Lo que el asistente ya sabe de ustedes</h3><p class="s">Tomado de su página web. Con esto responde a cualquier hora; lo demás se lo pasa al equipo.</p>
+  <ul class="facts">
+    <li><b>🚚 Grúa</b>Gratis dentro de Machala</li>
+    <li><b>🧾 Avalúo</b>Inmediato y sin costo</li>
+    <li><b>🛡️ Seguros</b>Convenios con las compañías de seguro</li>
+    <li><b>🏠 A domicilio</b>Retiran y entregan el vehículo</li>
+    <li><b>⚡ Reparación express</b>Desde 4 horas</li>
+    <li><b>🎨 Pintura</b>Laboratorio PPG, color por código, garantía de 5 años</li>
+    <li><b>🕗 Horario</b>Lunes a viernes, 8:00 a 17:30</li>
+    <li><b>☎️ Emergencias 24 h</b>098 720 9628 · 096 799 8488</li>
+    <li><b>💳 Pagos</b>Todas las tarjetas de crédito</li>
+  </ul>
+</div>
+<div class="card"><h3>Cómo empezamos</h3><p class="s">Sin cambiar cómo trabajan hoy.</p>
+  <div class="how"><div><b>1. Sus etapas</b>Usamos las etapas que ustedes ya manejan (avalúo, aseguradora, enderezada, pintura…) y sus propios mensajes.</div><div><b>2. Las fotos de siempre</b>Las fotos que ya toman al recibir y durante la reparación salen en el aviso al cliente.</div><div><b>3. Su mismo WhatsApp</b>Los avisos salen del número del taller. El cliente responde y ustedes lo ven y lo atienden.</div><div><b>4. Entrega y reseña</b>El cliente agenda su entrega (taller o domicilio) y después recibe un pedido de reseña en Google.</div></div>
+</div>
+<p class="foot">Demo creada por DevHorse como propuesta para Hospital de Autos (Av. de Las Palmeras, Machala). Los servicios, el horario y los teléfonos de emergencia se tomaron de su página web. Las etapas son un ejemplo de flujo de reparación; en la versión real se usan las suyas. Vehículos, placas, clientes, fotos (ilustraciones), fechas, horarios de entrega y cifras son de ejemplo. No representa a ninguna aseguradora.</p>
+</div>
+<script>
+const ST=[['ing','Recepción, fotos y avalúo','📥'],['ase','Aprobación del presupuesto','📄'],['rep','Repuestos','📦'],['end','Enderezada','🔧'],['pin','Pintura','🎨'],['arm','Armado y pulido','🛠️'],['cal','Control de calidad y lavado','✅'],['lis','Listo para entrega','🚗']];
+const COLS=[['Recepción',[0,1]],['Repuestos',[2]],['En reparación',[3,4,5]],['Listos',[6,7]]];
+const CARS=[
+ {id:1,pl:'OBC-4821',v:'Chevrolet Sail gris',job:'Puerta y guardafango delantero',n:'María José Andrade',s:4,d:'Ingresó el lunes',ty:'as',stock:1},
+ {id:2,pl:'OAD-1093',v:'Kia Rio blanco',job:'Parachoques delantero y faro',n:'Jorge Villacís',s:1,d:'Ingresó hace 3 días',ty:'as',w:1},
+ {id:3,pl:'OCK-7730',v:'Toyota Hilux roja',job:'Balde y compuerta trasera',n:'Lucía Paredes',s:1,d:'Ingresó ayer',ty:'pa',w:1,stock:1},
+ {id:4,pl:'OBZ-2208',v:'Hyundai Accent azul',job:'Raspón en puerta trasera',n:'Diego Salazar',s:6,d:'Ingresó hoy · express',ty:'ex'},
+ {id:5,pl:'ODA-5512',v:'Mazda CX-5 negra',job:'Capó y parachoques',n:'Carolina Mena',s:2,d:'Ingresó la semana pasada',ty:'as',w:1},
+ {id:6,pl:'OBX-9046',v:'Suzuki Vitara blanca',job:'Golpe lateral derecho',n:'Andrés Torres',s:0,d:'Ingresó hoy',ty:'as'},
+ {id:7,pl:'OAE-3381',v:'Chevrolet D-Max plateada',job:'Guardafango y estribo',n:'Patricio Loayza',s:7,d:'Ingresó el viernes',ty:'pa'}
+];
+const TY={as:'Aseguradora',pa:'Particular',ex:'Express'};
+const first=c=>c.n.split(' ')[0];
+const MSG={
+ ing:c=>`Hola ${first(c)} 👋 Le saluda *Hospital de Autos*. Recibimos su vehículo:\n\n🚗 ${c.v}\n🔢 Placa ${c.pl}\n🛠️ Trabajo: ${c.job}${c.ty==='as'?'\n🛡️ Por aseguradora':''}\n\nEstas son las fotos de recepción. Le avisaremos por aquí cada vez que avance.`,
+ ase:c=>c.ty==='as'?`📄 *${c.pl}*: enviamos el avalúo a su aseguradora. Le avisamos en cuanto lo aprueben.`:`📄 *${c.pl}*: su presupuesto está listo. Se lo enviamos por aquí para su aprobación.\n\nCuando esté de acuerdo, toque *“Apruebo el presupuesto”* y empezamos.`,
+ rep:c=>c.stock?`📦 *${c.pl}*: ${c.ty==='as'?'la aseguradora aprobó la reparación ✅':'¡gracias por aprobar! ✅'}\n\nTenemos los repuestos *en stock*, así que su vehículo pasa directo a enderezada.`:`📦 *${c.pl}*: ${c.ty==='as'?'la aseguradora aprobó la reparación ✅':'¡gracias por aprobar! ✅'} Pedimos los repuestos; le avisamos cuando lleguen.`,
+ end:c=>`🔧 *${c.pl}*: su vehículo entró a *enderezada*.`,
+ pin:c=>`🎨 *${c.pl}*: su vehículo está en *pintura*. Así va 👇`,
+ arm:c=>`🛠️ *${c.pl}*: estamos en *armado y pulido*. Ya falta poco.`,
+ cal:c=>`✅ *${c.pl}*: pasó a *control de calidad y lavado*.`,
+ lis:c=>`🚗 *¡Su ${c.v} está listo!* (${c.pl})\n\nAsí estaba y así quedó 👆\n\nToque *“Agendar entrega”* y elija si lo retira en el taller o se lo llevamos a domicilio.`
+};
+let SEL=1,TOK=0,MODE='c',FLT='all';const LOG={};const UPL={};const NEWAG=[];const INB=[];
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=s=>esc(s).replace(/\*(.+?)\*/g,'<b>$1</b>');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const car=()=>CARS.find(c=>c.id===SEL);
+const now=()=>new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'});
+/* ---------- ilustraciones ---------- */
+function photo(k,small,label){const h=small?130:150;const col={ing:'#9aa4ae',ase:'#c6ced6',rep:'#b78b4e',end:'#8d97a3',pin:'#d0574b',arm:'#c8453a',cal:'#c8453a',lis:'#b3261e',dmg:'#8f9aa6'}[k]||'#9aa4ae';
+ const dent=['ing','ase','rep','dmg'].includes(k)?'<path d="M188 86 l18 -6 l10 10 l-6 14 z" fill="#4e5763"/><path d="M196 78 l6 22 M206 82 l-10 16" stroke="#2a2f36" stroke-width="2"/>':'';
+ const extra=k==='pin'?'<rect x="10" y="10" width="300" height="140" fill="#f6d9d5" opacity=".45"/><path d="M250 30 l30 -10 l4 12 l-30 10z" fill="#777"/><path d="M252 42 q-20 10 -40 30" stroke="#e7a59d" stroke-width="10" opacity=".6" fill="none"/>':k==='rep'?'<rect x="230" y="96" width="60" height="34" rx="3" fill="#c79a5a"/><path d="M230 104 h60" stroke="#a37a3e" stroke-width="3"/>':k==='ase'?'<rect x="226" y="34" width="70" height="90" rx="6" fill="#fff" stroke="#c0c8d0"/><path d="M238 52 h46 M238 66 h46 M238 80 h30" stroke="#c0c8d0" stroke-width="5"/><circle cx="278" cy="106" r="9" fill="#1f9d6b"/>':k==='lis'?'<path d="M260 26 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-17 9 l4 -18 l-13 -12 l18 -2z" fill="#f0a31a"/>':k==='cal'?'<g fill="#bfe6f2" opacity=".9"><circle cx="70" cy="50" r="8"/><circle cx="96" cy="40" r="6"/><circle cx="240" cy="44" r="7"/></g>':k==='end'?'<path d="M240 40 l40 0 l0 10 l-40 0z M256 50 l8 0 l0 40 l-8 0z" fill="#6b7480"/>':k==='dmg'?'<rect width="320" height="'+h+'" fill="#d9dde2"/><path d="M0 '+(h-34)+' h320" stroke="#b9c0c7" stroke-width="2"/>':'';
+ const lab=label?`<rect x="10" y="10" rx="7" width="${label.length*8+18}" height="24" fill="rgba(0,0,0,.62)"/><text x="19" y="27" fill="#fff" font-family="Inter,Arial" font-weight="800" font-size="13">${label}</text>`:'';
+ return `<svg viewBox="0 0 320 ${h}" preserveAspectRatio="xMidYMid slice"><rect width="320" height="${h}" fill="#eef0f3"/><rect y="${h-34}" width="320" height="34" fill="#d4d9de"/>${extra}<g transform="translate(40 ${h-110})"><path d="M10 70 l18 -34 q6 -10 20 -10 h110 q12 0 22 10 l28 26 h22 q14 0 14 14 v12 h-234z" fill="${col}"/><path d="M52 32 h52 v26 h-66z M112 32 h48 l24 26 h-72z" fill="#e4ebf2"/><circle cx="62" cy="88" r="18" fill="#2b2f35"/><circle cx="62" cy="88" r="7" fill="#9aa"/><circle cx="196" cy="88" r="18" fill="#2b2f35"/><circle cx="196" cy="88" r="7" fill="#9aa"/></g>${dent}${lab}</svg>`}
+function mapSvg(){return `<svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice"><rect width="320" height="130" fill="#e8efe3"/><path d="M0 80 L320 60" stroke="#fff" stroke-width="14"/><path d="M120 0 L150 130" stroke="#fff" stroke-width="10"/><path d="M0 20 L320 110" stroke="#f6f0d9" stroke-width="6"/><circle cx="146" cy="70" r="22" fill="#d33a2c" opacity=".18"/><path d="M146 44 c-10 0 -17 7 -17 16 c0 12 17 28 17 28 s17 -16 17 -28 c0 -9 -7 -16 -17 -16z" fill="#d33a2c"/><circle cx="146" cy="60" r="6" fill="#fff"/></svg>`}
+/* ---------- tablero ---------- */
+const FL={all:'Todos',as:'Aseguradora',pa:'Particular',ex:'Express'};
+function renderFlt(){$('flt').innerHTML=Object.entries(FL).map(([k,n])=>`<button class="pill ${FLT===k?'on':''}" onclick="FLT='${k}';renderFlt();renderBoard()">${n}</button>`).join('')}
+function renderBoard(){$('board').innerHTML=COLS.map(([t,ix])=>{const cs=CARS.filter(c=>ix.includes(c.s)&&(FLT==='all'||c.ty===FLT));return `<div class="col"><h4>${t}<span>${cs.length}</span></h4>${cs.map(c=>`<button class="car ${c.id===SEL&&MODE==='c'?'on':''}" onclick="pick(${c.id})"><b>${c.v}</b><span class="pl">${c.pl}</span><span class="ty ${c.ty}">${TY[c.ty]}</span><small><span class="dot ${c.w&&c.s<3?'w':''}"></span>${ST[c.s][1]}</small><small>${c.n}</small></button>`).join('')}</div>`}).join('');
+ $('k3').textContent=CARS.filter(c=>c.s===1).length}
+function renderDet(){const c=car();$('dTitle').textContent=`${c.pl} · ${c.v}`;$('dSub').textContent=`${c.n} · ${TY[c.ty]} · ${c.d} · ejemplo`;
+ $('tl').innerHTML=ST.map(([k,n,ic],i)=>`<li class="${i<c.s?'done':i===c.s?'now':''}"><i></i>${ic} ${n}${i===c.s?'<small>Etapa actual</small>':''}</li>`).join('');
+ const k=ST[c.s][0];$('dPhoto').innerHTML=photo(k);$('dCap').textContent=`Foto de la etapa: ${ST[c.s][1]} (ilustración)`;
+ const last=c.s>=ST.length-1;$('adv').disabled=last;
+ $('adv').textContent=last?(c.booked?`✓ Entrega agendada: ${c.booked}`:'✓ Listo: el cliente agenda su entrega'):c.s===1&&c.ty!=='as'?'Marcar aprobado y avisar →':c.s===1?'La aseguradora aprobó: avisar →':`Avanzar a “${ST[c.s+1][1]}” y avisar →`;
+ $('dInfo').innerHTML=c.s===1&&c.ty!=='as'?'<b>Particular:</b> el cliente puede aprobar el presupuesto desde su WhatsApp y el carro avanza solo en el tablero.':c.s<=2&&c.stock?'<b>Repuestos en stock:</b> al aprobarse, el aviso le dice al cliente que su carro pasa directo a enderezada.':c.ty==='ex'?'<b>Reparación express</b> (desde 4 horas): el cliente recibe el aviso de listo el mismo día.':'El aviso sale del WhatsApp del taller. El cliente puede responder y ustedes lo ven en la bandeja.'}
+/* ---------- inbox y agenda ---------- */
+const INB0=[{ic:'💬',t:'Jorge Villacís · OAD-1093',m:'“¿Ya respondió la aseguradora?”',x:'Le respondimos que seguimos esperando y le avisamos apenas aprueben.'},{ic:'🚚',t:'Contacto nuevo · Av. 25 de Junio',m:'Pidió grúa a las 21:40 (fuera de horario)',x:'Pasó a la línea de emergencias 24 h.'}];
+function renderInbox(){$('inbox').innerHTML=[...INB.slice().reverse().map(x=>({...x,nw:1})),...INB0].map((x,i)=>`<div class="it ${x.nw?'nw':''}">${x.th?`<span class="th">${x.th}</span>`:`<span class="ic">${x.ic}</span>`}<span class="bd"><b>${esc(x.t)}</b><span class="tg ${x.nw?'n':''}">${x.nw?'Nuevo':'Ejemplo'}</span><small>${esc(x.m)}</small>${x.x?`<small>${esc(x.x)}</small>`:''}${x.nw?`<button class="go ${x.done?'ok':''}" onclick="takeLead(${INB.length-1-i})">${x.done?'✓ Tomado por el equipo':'Tomar y responder en WhatsApp'}</button>`:''}</span></div>`).join('')}
+function takeLead(i){INB[i].done=1;renderInbox()}
+function addInbox(x){INB.push(x);renderInbox();$('k4').textContent=INB.length}
+function biz(n){const d=new Date();let k=0;while(true){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==0&&w!==6){k++;if(k>=n)return d}}}
+function isBizToday(){const w=new Date().getDay();return w!==0&&w!==6}
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const dlab=d=>d.toLocaleDateString('es-EC',{weekday:'long',day:'numeric'});
+const AG=[['9:00','OBY-3321','Familia Chávez · sedán plateado','🏁 En el taller'],['11:30','OCA-0874','Ing. Ramírez · SUV negra','🏠 A domicilio'],['15:00','ODC-6612','Sofía Lara · hatchback rojo','🏁 En el taller']];
+function renderAgenda(){const all=[...NEWAG.map(x=>({...x,nw:1})),...AG.map(([t,p,n,w])=>({d:cap1(dlab(biz(1))),t,p,n,w}))];
+ $('agenda').innerHTML=all.map(x=>`<div class="slot ${x.nw?'nw':''}"><span class="t">${x.d}<br>${x.t}</span><span><b>${x.p}</b><span class="tg ${x.nw?'n':''}">${x.nw?'Nueva':'Ejemplo'}</span><small>${esc(x.n)}</small><small>${x.w}</small></span></div>`).join('')}
+/* ---------- chat ---------- */
+function addEl(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('ms').appendChild(d);$('ms').scrollTop=1e6;return d}
+function bubble(m){if(m.sep)return addEl('dsep',esc(m.sep));let top='';
+ if(m.img)top=`<span class="im"><img src="${m.img}" style="display:block;width:100%;height:150px;object-fit:cover"></span>`;
+ else if(m.ba)top=`<span class="im2">${photo('ing',1,'Antes')}${photo('lis',1,'Después')}</span>`;
+ else if(m.map)top=`<span class="im">${mapSvg()}</span>`;
+ else if(m.ph)top=`<span class="im">${photo(m.ph,1)}</span>`;
+ addEl('bm '+(m.me?'me':'bot'),top+fmt(m.t)+(m.sum||'')+`<span class="tm">${m.time||now()}${m.me?' ✓✓':''}</span>`)}
+const KEY=()=>MODE==='c'?'c'+SEL:'lead';
+function history(c){if(!LOG['c'+c.id]){const L=[{sep:'Mensajes anteriores'}];for(let i=0;i<=c.s;i++){const k=ST[i][0];L.push({t:MSG[k](c),ph:['ing','end','pin'].includes(k)?k:null,ba:k==='lis',time:'—'})}LOG['c'+c.id]=L}return LOG['c'+c.id]}
+function push(m){(LOG[KEY()]=LOG[KEY()]||[]).push(m);bubble(m)}
+function me(t,extra){push({me:1,t,...(extra||{})})}
+async function bot(t,o){const tok=TOK;$('qr').innerHTML='';const ty=addEl('typ','<i></i><i></i><i></i>');await wait(850);ty.remove();if(tok!==TOK)return false;push({t,...(o||{})});return true}
+function setQR(L){$('qr').innerHTML=L.map((x,i)=>`<button type="button" data-i="${i}">${x[0]}</button>`).join('');$('qr').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.i];me(x[0]);x[1]()})}
+function renderChat(){TOK++;$('ms').innerHTML='';
+ if(MODE==='c'){const c=car();$('waSub').textContent=`Para: ${c.n} · ${c.pl}`;history(c).forEach(bubble);$('pnote').textContent='Esto es lo que ve el cliente del vehículo seleccionado. Puede escribirle como si fuera él.';cqr()}
+ else{$('waSub').textContent='Cuenta de empresa · responde al instante';$('pnote').textContent='Escriba como alguien que acaba de chocar: “me chocaron”, “necesito grúa”, “¿trabajan con mi seguro?”…';
+  if(!LOG.lead){LOG.lead=[];LS={};push({t:'¡Hola! 👋 Le saluda el asistente de *Hospital de Autos*, centro de colisiones en Machala.\n\n¿En qué le ayudamos?',time:now()})}else LOG.lead.forEach(bubble);lqr()}}
+function mode(m){MODE=m;$('mt1').classList.toggle('on',m==='c');$('mt2').classList.toggle('on',m==='l');renderBoard();renderChat()}
+function pick(id){SEL=id;if(MODE!=='c'){MODE='c';$('mt1').classList.add('on');$('mt2').classList.remove('on')}renderBoard();renderDet();renderChat();if(innerWidth<1000)$('detc').scrollIntoView({behavior:'smooth',block:'start'})}
+function send(){const v=$('inp').value.trim();if(!v)return;$('inp').value='';me(v);MODE==='c'?cText(v):lText(v)}
+function attach(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)return;const u=URL.createObjectURL(f);me('📷 Foto',{img:u});if(MODE==='l')gotPhotos(u);else bot('¡Gracias por la foto! 📷 Se la pasamos al equipo y le responden por aquí.').then(ok=>{if(ok){addInbox({ic:'📷',th:`<img src="${u}">`,t:`${car().n} · ${car().pl}`,m:'Envió una foto por WhatsApp'});cqr()}})}
+/* ---- modo cliente ---- */
+function cqr(){const c=car();let L;
+ if(c.s>=7&&!c.booked)L=[['🗓️ Agendar entrega',()=>agendar()],['📷 Ver fotos',()=>fotos()]];
+ else if(c.s===1&&c.ty!=='as')L=[['✅ Apruebo el presupuesto',()=>aprobar()],['Tengo una pregunta',()=>pregunta()]];
+ else L=[['¿Cómo va mi carro?',()=>status()],['¿Cuándo estaría listo?',()=>eta()],['📷 Ver fotos',()=>fotos()]];
+ setQR(L)}
+async function status(){const c=car();if(await bot(`📍 *${c.pl}* está en *${ST[c.s][1].toLowerCase()}* (etapa ${c.s+1} de ${ST.length}).\n\nLe avisamos por aquí en cuanto avance.`))cqr()}
+async function eta(){const c=car();if(await bot(`Le paso su pregunta al equipo para que le dé una fecha estimada aquí mismo 🙌\n\nMientras tanto, le avisamos de cada avance.`)){addInbox({ic:'⏱️',t:`${c.n} · ${c.pl}`,m:'Pregunta cuándo estará listo ('+ST[c.s][1].toLowerCase()+')'});cqr()}}
+async function pregunta(){if(await bot('Claro, escríbala aquí y el equipo le responde en este mismo chat 🙌'))cqr()}
+async function fotos(){const c=car();const k=ST[c.s][0];if(await bot(`📷 Así está su ${c.v} hoy (${ST[c.s][1].toLowerCase()}):`,{ph:k}))cqr()}
+async function aprobar(){const c=car();c.s=2;c.w=0;renderBoard();renderDet();if(!await bot(MSG.rep(c)))return;
+ if(c.stock){await wait(600);c.s=3;renderBoard();renderDet();if(!await bot(MSG.end(c),{ph:'end'}))return}cqr()}
+async function agendar(){const c=car();if(!await bot('¿Cómo prefiere recibirlo?'))return;
+ setQR([['🏁 Lo retiro en el taller',()=>dia('🏁 En el taller')],['🏠 A domicilio',()=>dia('🏠 A domicilio')]])}
+let PD=null;
+async function dia(w){PD={w};if(!await bot(w.includes('domicilio')?'¡Con gusto se lo llevamos! 🏠 ¿Qué día le queda mejor?':'¿Qué día le queda mejor? Atendemos de lunes a viernes, de 8:00 a 17:30.'))return;
+ const ds=[];if(isBizToday()&&new Date().getHours()<15)ds.push(['Hoy',new Date()]);ds.push([dlab(biz(1)),biz(1)]);ds.push([dlab(biz(2)),biz(2)]);
+ setQR(ds.slice(0,3).map(([l,d])=>[l.charAt(0).toUpperCase()+l.slice(1),()=>hora(l)]))}
+async function hora(l){PD.d=l;if(!await bot('¿A qué hora?'))return;const S=['9:00','11:00','14:30','16:30'];setQR(S.map(s=>[s,()=>fin(s)]))}
+async function fin(t){const c=car();c.booked=`${PD.d}, ${t}`;NEWAG.unshift({d:PD.d.charAt(0).toUpperCase()+PD.d.slice(1),t,p:c.pl,n:`${c.n} · ${c.v}`,w:PD.w});renderAgenda();renderDet();
+ const dom=PD.w.includes('domicilio');
+ if(!await bot(dom?`✅ ¡Listo! Le llevamos su ${c.v} el *${PD.d} a las ${t}*.\n\nEl equipo le escribe por aquí para confirmar la dirección.`:`✅ ¡Listo! Lo esperamos el *${PD.d} a las ${t}* en Av. de Las Palmeras.\n\nSi necesita cambiar la hora, escríbanos por aquí.`))return;
+ push({sep:'Después de la entrega'});await wait(900);
+ if(await bot(`¡Gracias por confiar en *Hospital de Autos*, ${first(c)}! 🚗✨\n\nSi quedó contento con el trabajo, ¿nos ayudaría con una reseña en Google? Le toma un minuto 🙏\n\n⭐ Enlace a su ficha de Google (ejemplo)`))cqr()}
+function cText(v){const t=norm(v),c=car();
+ if(/aprueb|acepto|de acuerdo|adelante|proced/.test(t)&&c.s===1&&c.ty!=='as')return aprobar();
+ if(/foto|ver como|imagen/.test(t))return fotos();
+ if(/cuando|fecha|demora|cuanto falta|tiempo|tarda/.test(t))return eta();
+ if(/como va|avance|estado|como esta|ya esta|listo|novedad/.test(t))return status();
+ if(/domicilio|lleven|llevar|retir|entreg|recoger/.test(t)){if(c.s>=7&&!c.booked)return agendar();return bot(c.s>=7?`Su entrega ya está agendada: *${c.booked}* ✅`:'Cuando su carro esté listo le avisamos por aquí, y usted elige si lo retira en el taller o se lo llevamos a domicilio 🏠').then(ok=>ok&&cqr())}
+ if(/gracias|genial|excelente|perfecto|ok\b/.test(t))return bot('¡Con gusto! 🙌 Cualquier cosa, escríbanos por aquí.').then(ok=>ok&&cqr());
+ bot('Le paso su mensaje al equipo y le responden en este mismo chat 🙌').then(ok=>{if(ok){addInbox({ic:'💬',t:`${c.n} · ${c.pl}`,m:'“'+v+'”'});cqr()}})}
+/* ---- modo "acaba de chocar" ---- */
+let LS={};
+const FAQ={
+ horario:'🕗 Atendemos de *lunes a viernes, de 8:00 a 17:30*.\n\n☎️ Para emergencias tenemos línea *24 horas*: 098 720 9628 · 096 799 8488.',
+ seguro:'🛡️ Sí. Tenemos *convenios con las compañías de seguro*, así que coordinamos con su aseguradora.\n\n¿Quiere que le ayudemos con su carro?',
+ avaluo:'🧾 El *avalúo es inmediato y sin costo*. El valor de la reparación depende del daño, por eso se lo damos después de revisar el carro.\n\nSi me manda fotos del daño, el equipo lo adelanta.',
+ express:'⚡ Tenemos *reparación express desde 4 horas* para daños pequeños. Si es express o no, se confirma al revisar el daño.\n\n¿Me manda una foto?',
+ tarjeta:'💳 Sí, recibimos *todas las tarjetas de crédito*.',
+ domicilio:'🏠 Sí, *retiramos y entregamos su vehículo a domicilio*. Cuéntenos dónde está y el equipo coordina.',
+ pintura:'🎨 Trabajamos con laboratorio de pintura *PPG*, igualamos el color por el código del vehículo y la pintura tiene *garantía de 5 años*.',
+ ubic:'📍 Estamos en la *Av. de Las Palmeras*, Machala. Si su carro no puede rodar, la *grúa es gratis dentro de Machala*.'
+};
+function lqr(){let L;
+ if(LS.step==='rueda')L=[['Sí, puede rodar',()=>rueda(1)],['No, necesito grúa',()=>rueda(0)]];
+ else if(LS.step==='ubic')L=[['📍 Enviar mi ubicación',()=>ubic()]];
+ else if(LS.step==='seguro')L=[['Sí, tengo seguro',()=>seg(1)],['No, es particular',()=>seg(0)]];
+ else if(LS.step==='fotos')L=[['📷 Enviar fotos del daño',()=>gotPhotos()]];
+ else if(LS.step==='placa'||LS.step==='nombre')L=[];
+ else L=[['💥 Tuve un choque',()=>choque()],['🚚 Necesito grúa',()=>grua()],['🧾 Avalúo sin costo',()=>faq('avaluo')],['🛡️ ¿Trabajan con mi seguro?',()=>faq('seguro')],['🕗 Horario',()=>faq('horario')]];
+ setQR(L)}
+async function faq(k){if(await bot(FAQ[k]))lqr()}
+async function choque(){LS.step='rueda';if(await bot('Lamentamos lo sucedido 🙏 Primero lo importante: si hay heridos, llame al *911*.\n\nLe ayudamos con todo lo del carro. ¿Su vehículo puede rodar?'))lqr()}
+async function grua(){LS.tow=1;LS.step='ubic';if(await bot('🚚 La *grúa es gratis dentro de Machala*. Compártame su ubicación por aquí y el equipo la coordina.'))lqr()}
+async function rueda(ok){if(ok){LS.step='seguro';if(await bot('Perfecto 👍 Puede traerlo a la *Av. de Las Palmeras* (lunes a viernes, 8:00 a 17:30) y le hacemos el *avalúo sin costo*.\n\n¿Tiene seguro?'))lqr()}else grua()}
+async function ubic(){me('📍 Ubicación actual',{map:1});LS.loc=1;LS.step='seguro';if(await bot('Recibido ✅ Le paso su ubicación al equipo para coordinar la grúa.\n\nSi es urgente, también tiene la línea de emergencias *24 horas*: 098 720 9628.\n\n¿Tiene seguro?'))lqr()}
+async function seg(s){LS.ins=s;LS.step='fotos';if(await bot(s?'🛡️ Tenemos *convenios con las compañías de seguro*, así que coordinamos con su aseguradora.\n\nPara adelantar, mándeme *2 o 3 fotos del daño*.':'Sin problema 👍 Le hacemos el *avalúo sin costo* y le damos el presupuesto.\n\nPara adelantar, mándeme *2 o 3 fotos del daño*.'))lqr()}
+async function gotPhotos(u){if(!u)me('📷 3 fotos',{ph:'dmg'});LS.ph=u||'dmg';if(LS.step!=='fotos'&&LS.step!=='placa'&&LS.step!=='nombre'){LS.step='placa'}else LS.step='placa';
+ if(await bot('¡Gracias! 📷 Con esto el equipo prepara el avalúo.\n\n¿Cuál es la *placa* del vehículo?'))lqr()}
+async function lText(v){const t=norm(v);
+ if(LS.step==='placa'){LS.pl=v.toUpperCase().slice(0,10);LS.step='nombre';if(await bot('¿Y a nombre de quién?'))lqr();return}
+ if(LS.step==='nombre'){LS.n=v.slice(0,40);LS.step=null;return resumen()}
+ if(/choc|accident|golpe|colision|estrell|me dieron|impact/.test(t)){if(/no prende|no arranca|no camina|no rueda|grua|remolc/.test(t)){LS.step=null;return grua()}return choque()}
+ if(/grua|remolc|no prende|no arranca|varad|no camina/.test(t))return grua();
+ if(LS.step==='rueda'&&/^(si|sí|claro|puede)/.test(t))return rueda(1);
+ if(LS.step==='rueda'&&/^no/.test(t))return rueda(0);
+ if(LS.step==='seguro'&&/^(si|claro|tengo)/.test(t))return seg(1);
+ if(LS.step==='seguro'&&/^no|particular/.test(t))return seg(0);
+ if(/seguro|asegurad|poliza/.test(t))return faq('seguro');
+ if(/avalu|cotiz|presupuest|cuanto cuesta|cuanto sale|cuanto cobr|precio|costo|valor/.test(t))return faq('avaluo');
+ if(/express|rapido|rayon|raspon|abolladur|hoy mismo|mismo dia/.test(t))return faq('express');
+ if(/horario|hora|abren|atienden|abierto|sabado|domingo|cierran/.test(t))return faq('horario');
+ if(/tarjeta|pago|pagar|credito/.test(t))return faq('tarjeta');
+ if(/domicilio|retiran|recogen|vienen a ver|llevan/.test(t))return faq('domicilio');
+ if(/pintura|garantia|color/.test(t))return faq('pintura');
+ if(/donde|direccion|ubicad|ubicacion|llegar/.test(t))return faq('ubic');
+ if(/gracias|ok\b|listo|perfecto/.test(t)){if(await bot('¡Con gusto! 🙌 Aquí estamos para lo que necesite.'))lqr();return}
+ if(await bot('Le paso su mensaje al equipo y le responden en este mismo chat 🙌')){addInbox({ic:'💬',t:'Contacto nuevo',m:'“'+v+'”'});lqr()}}
+async function resumen(){const sum=`<span class="sum"><b>🧾 Solicitud de avalúo</b><span><em>Nombre</em>${esc(LS.n)}</span><span><em>Placa</em>${esc(LS.pl)}</span><span><em>Seguro</em>${LS.ins?'Sí, por aseguradora':'Particular'}</span><span><em>Grúa</em>${LS.tow?(LS.loc?'Sí · ubicación enviada':'Sí'):'No, lo trae al taller'}</span><span><em>Fotos</em>Recibidas ✓</span></span>`;
+ if(!await bot(`¡Gracias, ${LS.n.split(' ')[0]}! ✅ Su solicitud quedó lista:`,{}))return;
+ const L=LOG.lead[LOG.lead.length-1];L.sum=sum;$('ms').lastChild.querySelector('.tm').insertAdjacentHTML('beforebegin',sum);$('ms').scrollTop=1e6;
+ await wait(500);
+ if(await bot(LS.tow?'El equipo le escribe por aquí para confirmar la grúa y el avalúo sin costo. 🚚':'El equipo revisa las fotos y le escribe por aquí con el avalúo sin costo. 🧾')){
+  const th=LS.ph==='dmg'?photo('dmg',1):`<img src="${LS.ph}">`;
+  addInbox({ic:'🧾',th,t:`${LS.n} · ${LS.pl}`,m:`${LS.tow?'🚚 Pide grúa (ubicación enviada) · ':''}${LS.ins?'Por aseguradora':'Particular'} · fotos del daño`});
+  LS={};lqr()}}
+async function advance(){const c=car();if(c.s>=ST.length-1)return;
+ if(MODE!=='c')mode('c');c.s++;c.w=0;const k=ST[c.s][0];renderBoard();renderDet();
+ const p=$('wPhoto').checked&&k!=='ase'&&k!=='rep'?k:null;$('k2').textContent=+$('k2').textContent+1;
+ if(innerWidth<1000)$('side').scrollIntoView({behavior:'smooth',block:'start'});
+ if(!LOG['c'+c.id].some(m=>m.sep==='Hoy'))push({sep:'Hoy'});
+ const im=UPL[c.id]||null;delete UPL[c.id];$('uplN').textContent='';
+ if(!await bot(MSG[k](c),{img:im,ph:im?null:p,ba:k==='lis'&&!im}))return;
+ if(k==='rep'&&c.stock){await wait(600);c.s=3;renderBoard();renderDet();if(!await bot(MSG.end(c),{ph:'end'}))return}
+ cqr()}
+function upl(inp){const f=inp.files&&inp.files[0];if(!f)return;const c=car();UPL[c.id]=URL.createObjectURL(f);$('uplN').textContent='✓ Foto lista: se enviará con el próximo aviso de '+c.pl;inp.value=''}
+renderFlt();renderBoard();renderDet();renderInbox();renderAgenda();mode('c');
+</script>
+</body>
+</html>
