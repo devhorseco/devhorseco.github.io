@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ancestral · Asistente de WhatsApp (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#123036;--muted:#5b7479;--line:#dde9ea;--bg:#f7f2ec;--card:#fff;--sea:#8a3b1f;--sea2:#c0622f;--orq:#5b6b2e;--orq2:#8fa046;--sun:#e0a43a;--ok:#1f9d6b;--wa:#075e54;--sh:0 18px 38px -24px rgba(10,70,75,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden;padding-bottom:24px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit;color:inherit}
+.demobar{background:#0b2a2e;color:#cdeeed;font-size:11.5px;padding:7px 14px;text-align:center;line-height:1.35}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0}
+header svg{width:44px;height:44px;flex:none}
+header b{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;display:block;line-height:1}
+header small{color:var(--muted);font-size:12px}
+.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.grid>*{min-width:0}
+@media(min-width:940px){.grid{grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"a b" "c b";align-items:start}.ga{grid-area:a}.gb{grid-area:b;position:sticky;top:14px}.gc{grid-area:c}}
+.eb{display:inline-block;font-size:12px;font-weight:800;color:var(--orq);background:#ecefdc;padding:5px 11px;border-radius:999px}
+h1{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(32px,6vw,50px);line-height:1.02;margin:12px 0 10px}
+h1 em{font-style:normal;color:var(--sea)}
+.lead{color:var(--muted);font-size:15.5px;max-width:580px}
+.qs{display:grid;gap:10px;margin:18px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.qs div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.qs b{display:block;color:var(--ink);font-size:14.5px}
+.qs i{font-style:normal;font-size:20px}
+.tries{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.tries button{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600}
+.tries button:hover{border-color:var(--sea2)}
+.lbl{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:18px;margin-bottom:16px}
+.card h3{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:21px;line-height:1.1}
+.card .s{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.kp div{background:#faf4ee;border:1px solid var(--line);border-radius:14px;padding:9px;text-align:center}
+.kp b{display:block;font-size:21px;font-family:"Baloo 2",sans-serif}.kp small{font-size:11px;color:var(--muted)}
+.lq{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;font-size:13px}
+.lq.nw{background:#f7f8ee;border-color:var(--orq2);box-shadow:0 0 0 3px #ecefdc}
+.lq .ic{width:38px;height:38px;border-radius:12px;background:#f3e6dc;display:grid;place-items:center;font-size:19px;flex:none}
+.lq .m{flex:1;min-width:0}.lq .m small{display:block;color:var(--muted);font-size:11.8px}
+.lq .go{flex:none;font-size:12px;font-weight:800;padding:8px 10px;border-radius:10px;background:var(--sea);color:#fff}
+.lq .go.done{background:#e3f4ec;color:var(--ok)}
+.tg{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase;background:#edf2f2;color:#6c8084;margin-left:4px;vertical-align:1px}
+.tg.n{background:var(--orq);color:#fff}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:12.5px;padding:5px 0}
+.bar .tr{height:10px;border-radius:5px;background:#e8f1f1;overflow:hidden}.bar i{display:block;height:100%;background:var(--sea2)}
+.bar b{text-align:right}
+/* phone */
+.phone{background:#fff;border-radius:30px;box-shadow:0 30px 60px -28px rgba(10,50,55,.55);border:8px solid #17292c;overflow:hidden;max-width:400px;margin:0 auto}
+.wah{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;background:var(--wa)}
+.wah .av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.wah .av svg{width:30px;height:30px}
+.wah b{display:block;font-size:14.5px}.wah small{font-size:11px;opacity:.85}
+.ms{height:450px;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:7px;background:#ece5dd;scroll-behavior:smooth}
+.bm{max-width:86%;padding:8px 11px 6px;border-radius:14px;font-size:13.4px;white-space:pre-wrap;word-wrap:break-word;animation:in .3s;flex:none;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.bm.bot{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.bm.team{align-self:flex-start;background:#fff8e6;border-top-left-radius:4px}
+.bm.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:4px}
+.bm .tm{display:block;text-align:right;font-size:10.5px;color:#7a8a8f;margin-top:2px}
+.who{display:block;font-size:11.5px;font-weight:800;color:#b07a00;margin-bottom:2px}
+.dsep{align-self:center;font-size:10.5px;font-weight:800;color:#6d7b7e;background:rgba(255,255,255,.88);padding:3px 9px;border-radius:8px;text-transform:uppercase;flex:none}
+.hand{align-self:center;font-size:11.5px;font-weight:700;color:#7a5a00;background:#fff3cf;padding:5px 10px;border-radius:10px;flex:none}
+.typ{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:4px;flex:none}
+.typ i{width:6px;height:6px;border-radius:50%;background:#9aa;animation:bl 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{transform:translateY(-4px);opacity:.5}}
+.loc{display:block;margin-top:6px;border-radius:10px;overflow:hidden;border:1px solid #e3e3e3;white-space:normal}
+.loc svg{display:block;width:100%;height:110px}
+.loc span{display:block;padding:7px 9px;font-size:12px;background:#f7f7f7}
+.loc span b{display:block;font-size:12.5px}
+.cat{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;align-self:stretch;flex:none;scroll-snap-type:x mandatory}
+.pc{flex:none;width:136px;background:#fff;border-radius:14px;overflow:hidden;scroll-snap-align:start;font-size:12.5px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.pc .im{height:74px;display:grid;place-items:center;font-size:36px;background:#f3e6dc}
+.pc .bd{padding:7px 9px}
+.pc b{display:block;font-size:12.8px;line-height:1.2}
+.pc .pr{font-weight:800;color:var(--sea);font-size:14px}
+.fc{display:block;margin-top:6px;background:#fbf6f1;border:1px solid #ecdccf;border-radius:10px;padding:8px 10px;white-space:normal;font-size:12.5px}
+.fc .tt{font-size:10.5px;font-weight:800;color:var(--sea);text-transform:uppercase;margin-bottom:4px}
+.fc .r{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.fc .r span{color:#6b7d80}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:1px solid #eee;background:#fafafa;min-height:48px}
+.qr button{border:1.5px solid var(--sea2);color:var(--sea);background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.inp{display:flex;gap:6px;padding:8px 10px;background:#f0f0f0}
+.inp input{flex:1;border:0;border-radius:999px;padding:10px 14px;background:#fff;min-width:0}
+.inp input:focus{outline:2px solid var(--sea2)}
+.inp button{width:40px;height:40px;border-radius:50%;background:var(--wa);color:#fff;font-weight:800;flex:none}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:26px 16px 0;max-width:800px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="demobar">Demo de DevHorse para Ancestral (Huaraz) · Platos, horario y dirección de su ficha pública · Precios y carta completa por confirmar · Clientes y reservas de ejemplo · El asistente responde en modo demo</div>
+<div class="wrap">
+<header>
+  <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#8a3b1f"/><path d="M6 32 L16 16 L22 24 L28 14 L38 32Z" fill="#f3e6dc"/><path d="M26 17 L28 14 L30 17Z" fill="#fff"/><path d="M10 34 h24" stroke="#e0a43a" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <div><b>Ancestral</b><small>Restaurante · Atusparia 327, Huaraz</small></div>
+</header>
+<div class="grid">
+  <div class="ga">
+    <span class="eb">💬 Así sería su asistente en WhatsApp</span>
+    <h1>Carta, horario y reservas, <em>respondidos al instante.</em></h1>
+    <p class="lead">El asistente contesta lo que más preguntan: la carta, el horario y cómo llegar, también fuera de horario. Cuando alguien quiere una mesa, le pide día, hora y número de personas, y les deja la solicitud lista para que ustedes la confirmen.</p>
+    <div class="qs">
+      <div><i>🍽️</i><b>La carta</b>Cuy, trucha a la parrilla, cocteles… con sus precios.</div>
+      <div><i>🌙</i><b>Fuera de horario</b>Responde igual y deja la solicitud lista para cuando abran.</div>
+      <div><i>📅</i><b>Reserva de mesa</b>Ustedes solo confirman.</div>
+    </div>
+    <div class="lbl">Pruebe como cliente</div>
+    <div class="tries" id="tries"></div>
+  </div>
+  <div class="gb">
+    <div class="phone">
+      <div class="wah"><span class="av"><svg viewBox="0 0 44 44"><path d="M6 32 L16 16 L22 24 L28 14 L38 32Z" fill="#8a3b1f"/><path d="M10 34 h24" stroke="#e0a43a" stroke-width="2.6" stroke-linecap="round"/></svg></span><span><b>Ancestral · Huaraz</b><small>Cuenta de empresa · en línea</small></span></div>
+      <div class="ms" id="ms"></div>
+      <div class="qr" id="qr"></div>
+      <form class="inp" onsubmit="send(event)"><input id="inp" placeholder="Escriba un mensaje" autocomplete="off"><button aria-label="Enviar">➤</button></form>
+    </div>
+    <p class="note">Escriba como cliente: “¿qué platos tienen?”, “¿a qué hora abren?”, “¿dónde quedan?”, “quiero reservar para 4 el sábado”.</p>
+  </div>
+  <div class="gc">
+    <div class="card">
+      <h3>Lo que ve su equipo</h3>
+      <p class="s">Lo marcado “Ejemplo” es inventado; lo “Nuevo” viene de su conversación con el asistente.</p>
+      <div class="kp"><div><b id="k1">38</b><small>preguntas respondidas hoy</small></div><div><b id="k2">9</b><small>fuera de horario</small></div><div><b id="k3">3</b><small>reservas por confirmar</small></div></div>
+    </div>
+    <div class="card"><h3>📅 Reservas por confirmar</h3><p class="s">Toque “Confirmar” cuando tenga la mesa lista.</p><div id="res"></div></div>
+    <div class="card"><h3>Lo que más preguntan</h3><p class="s">Temas de la semana (ejemplo).</p><div id="bars"></div></div>
+  </div>
+</div>
+<p class="foot">Demo creada por DevHorse como propuesta para Ancestral (Huaraz). Los platos (cuy, trucha a la parrilla, cocteles creativos), el patio, el horario (12:30 a 10:00 p. m.) y la dirección (Atusparia 327) son los de su ficha pública. Los precios y la carta completa van con sus datos reales. Clientes, reservas y estadísticas son de ejemplo. El mapa es una ilustración.</p>
+</div>
+<script>
+/* Ficha pública (Wanderlog): cuy, trucha a la parrilla, cocteles creativos, patio acogedor; abre 12:30–22:00; Atusparia 327, Huaraz. Precios: POR CONFIRMAR. */
+const MENU=[['🍖','Cuy','precio en la carta'],['🐟','Trucha a la parrilla','precio en la carta'],['🍹','Cocteles de la casa','precio en la carta']];
+const TRIES=['¿Qué platos tienen?','¿Tienen cuy?','¿A qué hora abren?','¿Dónde quedan?','Quiero reservar una mesa','¿Están abiertos ahora?'];
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const now=()=>new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
+const fmt=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*(.+?)\*/g,'<b>$1</b>');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let Q=Promise.resolve(),flow=null,asked=38;
+const RES=[{n:'Familia Huamán',d:'Sábado · 1:30 p. m.',p:6,t:'Patio',st:0},{n:'Laura & Tom (trekking)',d:'Hoy · 7:30 p. m.',p:2,t:'Mesa',st:0},{n:'Grupo Andinismo Pro',d:'Viernes · 8:00 p. m.',p:10,t:'Mesa grande',st:1}];
+let NEW=null;
+function addEl(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('ms').appendChild(d);$('ms').scrollTop=1e6;return d}
+function say(txt,extra,qr,team){$('qr').innerHTML='';Q=Q.then(async()=>{const t=addEl('typ','<i></i><i></i><i></i>');await wait(team?1300:Math.min(1100,450+txt.length*2.2));t.remove();
+ addEl('bm '+(team?'team':'bot'),(team?'<span class="who">Ancestral · equipo</span>':'')+fmt(txt)+(extra||'')+`<span class="tm">${now()}</span>`);if(!team){asked++;$('k1').textContent=asked}if(qr)setQR(qr)})}
+function sys(h){Q=Q.then(async()=>{await wait(400);addEl('hand',h)})}
+function me(txt){addEl('bm me',fmt(txt)+`<span class="tm">${now()} ✓✓</span>`)}
+function setQR(list){$('qr').innerHTML=list.map((q,i)=>`<button data-i="${i}">${q}</button>`).join('');$('qr').querySelectorAll('button').forEach(b=>b.onclick=()=>handle(list[+b.dataset.i]))}
+const MAIN=['🍽️ Carta','🕘 Horario','📍 Ubicación','📅 Reservar mesa'];
+const LOC=`<span class="loc"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#efe9e0"/><path d="M0 40 H300 M0 80 H300 M70 0 V110 M170 0 V110 M250 0 V110" stroke="#fff" stroke-width="7"/><path d="M0 18 L40 0 L80 14 L120 0 L160 12 L200 0 L240 10 L300 0 V0 H0Z" fill="#d7dde3"/><path d="M170 52 a9 9 0 1 1 0.1 0 Z" fill="#e53935"/><circle cx="170" cy="44" r="3.5" fill="#fff"/></svg><span><b>📍 Atusparia 327, Huaraz</b>Ancestral · ilustración</span></span>`;
+const CARDS=`<div class="cat">${MENU.map(([e,n,p])=>`<div class="pc"><div class="im">${e}</div><div class="bd"><b>${n}</b><span class="pr" style="font-size:11.5px">${p}</span></div></div>`).join('')}</div>`;
+const A={
+ hi:()=>say('¡Hola! 👋 Bienvenido a *Ancestral*, en Huaraz.\n\nLe ayudo con la carta, el horario, cómo llegar y reservas de mesa. ¿Qué le gustaría saber?',null,MAIN),
+ menu:()=>{say('🍽️ Algunos de nuestros platos:',CARDS);say('Tenemos *cuy*, *trucha a la parrilla* y *cocteles creativos*, para disfrutar en nuestro patio. Le comparto la carta completa con precios 📄 (en la versión real va su carta). ¿Le reservo una mesa?',null,['📅 Reservar mesa','🕘 Horario'])},
+ cuy:()=>say('🍖 ¡Sí! El *cuy* es uno de nuestros platos más pedidos. El precio está en la carta (en la versión real, con su precio exacto). ¿Le reservo una mesa?',null,['📅 Reservar mesa','🍽️ Carta']),
+ trucha:()=>say('🐟 Sí, tenemos *trucha a la parrilla*. El precio está en la carta (en la versión real, con su precio exacto).',null,['🍽️ Carta','📅 Reservar mesa']),
+ coct:()=>say('🍹 Tenemos *cocteles creativos* de la casa. Pregunte por la carta de bebidas 😉',null,['🍽️ Carta','📅 Reservar mesa']),
+ horario:()=>say('🕘 Abrimos de *12:30 p. m. a 10:00 p. m.*\n\nSi nos escribe fuera de horario, igual le respondo y dejo su reserva lista para que el equipo la confirme.',null,['📅 Reservar mesa','📍 Ubicación']),
+ abierto:()=>{const h=new Date().getHours()+new Date().getMinutes()/60;const open=h>=12.5&&h<22;say(open?'✅ ¡Sí, estamos abiertos ahora! Atendemos hasta las *10:00 p. m.*':'🌙 En este momento estamos cerrados. Abrimos a las *12:30 p. m.*\n\nSi quiere, le dejo lista su reserva y el equipo se la confirma al abrir.',null,['📅 Reservar mesa','🍽️ Carta'])},
+ loc:()=>say('📍 Estamos en *Atusparia 327*, Huaraz. ¡Lo esperamos en nuestro patio!',LOC,['🕘 Horario','📅 Reservar mesa']),
+ fb:()=>say('Buena pregunta 🤔 Esa se la paso al equipo para que le responda aquí mismo. Mientras tanto, ¿le ayudo con algo más?',null,MAIN),
+ thx:()=>say('¡Con gusto! 😊 Lo esperamos en Ancestral.',null,['📅 Reservar mesa'])
+};
+function reserve(){flow={};say('¡Con gusto! ¿Para qué día?',null,['Hoy','Mañana','Este sábado','Este domingo'])}
+function step(txt){const f=flow;
+ if(!f.d){f.d=txt;return say('¿A qué hora?',null,['1:00 p. m.','2:00 p. m.','7:00 p. m.','8:30 p. m.'])}
+ if(!f.h){f.h=txt;return say('¿Para cuántas personas?',null,['2','4','6','8 o más'])}
+ if(!f.p){f.p=txt;return say('¿Prefieren el patio o adentro? ¿Celebran algo?',null,['Patio','Adentro','Es un cumpleaños 🎂'])}
+ if(!f.t){f.t=txt;return say('¿A nombre de quién dejo la reserva?',null,['Andrea Paredes'])}
+ f.n=txt;flow=null;NEW={n:f.n,d:`${f.d} · ${f.h}`,p:f.p,t:f.t,nw:1,st:0};render();
+ const card=`<span class="fc"><span class="tt">Solicitud de reserva</span><span class="r"><span>Día</span><b>${f.d}</b></span><span class="r"><span>Hora</span><b>${f.h}</b></span><span class="r"><span>Personas</span><b>${f.p}</b></span><span class="r"><span>Preferencia</span><b>${f.t}</b></span><span class="r"><span>Nombre</span><b>${f.n}</b></span></span>`;
+ say(`✅ ¡Gracias, ${f.n.split(' ')[0]}! Su solicitud está lista.\n\nEl equipo de Ancestral se la confirma por este mismo chat.`,card,['🍽️ Carta','📍 Ubicación']);
+ sys('🔔 Solicitud enviada al equipo');
+ say('¡Hola! Ya tenemos su mesa lista. ¡Los esperamos! (mensaje de ejemplo del equipo)',null,['🙏 Gracias'],true)}
+function handle(raw){me(raw);if(flow)return step(raw.replace(/^[^\p{L}\p{N}]+/u,''));const n=norm(raw.replace(/^[^\p{L}\p{N}]+/u,''));
+ if(/reserv|mesa|apartar|para \d/.test(n))return reserve();
+ if(/abiert|abren ahora|ahora/.test(n))return A.abierto();
+ if(/hora|abren|cierran|horario/.test(n))return A.horario();
+ if(/cuy/.test(n))return A.cuy();
+ if(/trucha/.test(n))return A.trucha();
+ if(/coctel|trago|bebida|pisco/.test(n))return A.coct();
+ if(/carta|menu|platos|comer|precio|cuanto/.test(n))return A.menu();
+ if(/donde|ubica|direcc|llegar|quedan/.test(n))return A.loc();
+ if(/gracias/.test(n))return A.thx();
+ if(/^(hola|buen|hey|saludos)/.test(n))return A.hi();
+ A.fb()}
+function send(e){e.preventDefault();const v=$('inp').value.trim();if(!v)return;$('inp').value='';handle(v)}
+function render(){const R=[...(NEW?[NEW]:[]),...RES];window._R=R;
+ $('res').innerHTML=R.map((r,i)=>`<div class="lq ${r.nw?'nw':''}"><span class="ic">🍽️</span><span class="m"><b>${r.n}</b><span class="tg ${r.nw?'n':''}">${r.nw?'Nuevo':'Ejemplo'}</span><small>${r.d} · ${r.p} personas · ${r.t}</small></span><button class="go ${r.st?'done':''}" onclick="ok(${i})">${r.st?'✓ Confirmada':'Confirmar'}</button></div>`).join('');
+ $('k3').textContent=R.filter(r=>!r.st).length;
+ const T=[['Carta y precios',34],['Horario',22],['Reservas',17],['Ubicación',12],['Cuy',9]];
+ $('bars').innerHTML=T.map(([a,v])=>`<div class="bar"><span>${a}</span><span class="tr"><i style="width:${v/34*100}%"></i></span><b>${v}</b></div>`).join('')}
+function ok(i){window._R[i].st=1;render()}
+$('tries').innerHTML=TRIES.map((q,i)=>`<button onclick="tryQ(${i})">${q}</button>`).join('');
+function tryQ(i){handle(TRIES[i]);if(innerWidth<940)$('ms').scrollIntoView({behavior:'smooth',block:'center'})}
+addEl('dsep','Hoy');render();A.hi();
+</script>
+</body>
+</html>
