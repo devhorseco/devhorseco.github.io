@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Asistente de WhatsApp para Islas del Rosario Tours (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f2a30;--muted:#55707a;--line:#dbe7ea;--bg:#f5f1ea;--card:#fff;--sea:#0b7a8a;--deep:#08434d;--coral:#ef6a4c;--sand:#f3e6cf;--ok:#1f9d6b;--warn:#d9822b;--wa:#075e54;--sh:0 16px 34px -22px rgba(8,50,60,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden;padding-bottom:24px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit}
+.demobar{background:var(--deep);color:#e4f3f5;font-size:12px;font-weight:600;padding:8px 14px;text-align:center;line-height:1.35}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0;flex-wrap:wrap}
+header .lg{width:42px;height:42px;border-radius:50%;background:var(--sea);display:grid;place-items:center;flex:none}
+header b{font-size:18px;display:block;line-height:1.1}
+header small{color:var(--muted);font-size:12px}
+header .chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+header .chips span{font-size:11.5px;font-weight:800;background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.hero{margin:4px 0 18px;max-width:780px}
+h1{font-size:clamp(27px,4.4vw,42px);line-height:1.07;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--sea)}
+.lead{color:var(--muted);font-size:15px;margin-top:8px}
+.main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.main>*{min-width:0}
+.side{order:-1}
+@media(min-width:1000px){.main{grid-template-columns:minmax(0,1fr) 392px;align-items:start}.side{order:0;position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:16px;margin-bottom:16px}
+.card h3{font-size:17px}.card .s{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+.tests{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.tests button{text-align:left;border:1.5px solid var(--line);background:#fbfdfd;border-radius:14px;padding:10px 12px;font-size:13px}
+.tests button:hover{border-color:var(--sea)}
+.tests button b{display:block;font-size:13.5px}
+.tests button small{display:block;color:var(--muted);font-size:11.8px;margin-top:2px}
+.tests button .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sea);color:#fff;font-size:11px;font-weight:800;margin-right:6px;vertical-align:1px}
+.tests button.ok{border-color:#9fd8bf;background:#f1fbf6}
+.pas{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.pc{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.pc .art{height:110px;display:block;width:100%}
+.pc .bd{padding:12px 14px;font-size:13px;color:var(--muted)}
+.pc h4{font-size:16px;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pc h4 span{font-size:14px;color:var(--sea)}
+.pc .age{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;background:var(--sand);color:#7a5410;margin:4px 0 6px}
+.pc ul{margin:4px 0 0 16px}.pc li{margin:2px 0}
+.pc .k{font-weight:700;color:var(--ink);margin-top:8px;display:block;font-size:12.5px}
+.req{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.req.nw{background:#fff8ec;border-color:#f1cf8f;box-shadow:0 0 0 3px #fdf0d6}
+.req code{display:block;font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0f2a30;color:#dff3f1;border-radius:10px;padding:9px 10px;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.req .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.req .row button{font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px;border:1.5px solid var(--line);background:#fff}
+.req .row button.p{background:var(--sea);border-color:var(--sea);color:#fff}
+.req .row button.done{background:#e8f7ef;border-color:#bfe6d4;color:var(--ok)}
+.req small{display:block;color:var(--muted);font-size:11.8px}
+.tg{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase;background:#eef3f4;color:#607a80;margin-left:4px;vertical-align:1px}
+.tg.n{background:var(--coral);color:#fff}.tg.h{background:#fde7c4;color:#7a4a00}
+.empty{font-size:12.5px;color:var(--muted);background:#f6f9f9;border:1px dashed var(--line);border-radius:12px;padding:12px;text-align:center}
+.rules{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));list-style:none}
+.rules li{font-size:13px;background:#f6f9f9;border-radius:12px;padding:9px 11px}
+.rules li b{display:block}
+.chk{list-style:none}.chk li{font-size:13px;padding:8px 0;border-top:1px solid var(--line)}.chk li:first-child{border-top:0}
+.chk b{display:block}
+/* phone */
+.phone{background:#fff;border-radius:30px;box-shadow:0 30px 60px -28px rgba(5,40,50,.55);border:8px solid #13252a;overflow:hidden;max-width:390px;margin:0 auto}
+.wah{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;background:var(--wa)}
+.wah .av{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.wah b{display:block;font-size:14px}.wah small{font-size:11px;opacity:.85}
+.wah .nt{margin-left:auto;font-size:11px;font-weight:800;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 9px}
+.ms{height:480px;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:7px;background:#ece5dd;scroll-behavior:smooth}
+.bm{max-width:88%;padding:8px 10px 6px;border-radius:14px;font-size:13.3px;white-space:pre-wrap;word-wrap:break-word;animation:in .3s;flex:none;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.bm.bot{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.bm.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:4px}
+.bm.team{align-self:flex-start;background:#fff6dc;border:1px solid #f1d58f;border-top-left-radius:4px}
+.bm .who{display:block;font-size:11px;font-weight:800;color:#8a5a00;margin-bottom:2px}
+.bm .tm{display:block;text-align:right;font-size:10.5px;color:#7a8a8f;margin-top:2px}
+.bm .hf{display:block;margin-top:6px;font-size:11px;font-weight:800;color:#8a5a00;background:#fdf0d6;border-radius:6px;padding:3px 7px;white-space:normal}
+.dsep{align-self:center;font-size:10.5px;font-weight:800;color:#6d7b7e;background:rgba(255,255,255,.88);padding:3px 9px;border-radius:8px;text-transform:uppercase;flex:none;text-align:center}
+.typ{align-self:flex-start;background:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:4px;flex:none}
+.typ i{width:6px;height:6px;border-radius:50%;background:#9aa;animation:bl 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{transform:translateY(-4px);opacity:.5}}
+.qr{display:flex;gap:6px;padding:8px 10px 4px;background:#fafafa;border-top:1px solid #eee;overflow-x:auto;scrollbar-width:none}
+.qr::-webkit-scrollbar{display:none}
+.qr button{border:1.5px solid #9ccfd6;color:var(--deep);background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;white-space:nowrap;flex:none}
+.inb{display:flex;gap:6px;align-items:center;padding:6px 8px 9px;background:#fafafa}
+.inb input{flex:1;min-width:0;border:1px solid #dde2e6;border-radius:999px;padding:9px 13px;font-size:13.5px;outline:none;background:#fff}
+.inb .snd{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--wa);color:#fff;font-size:16px}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.reset{display:block;margin:8px auto 0;font-size:12.5px;font-weight:800;color:var(--sea);border:1.5px solid #b9dfe4;border-radius:999px;padding:6px 14px;background:#fff}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:22px 16px 0;max-width:900px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="demobar">Demostración con información pública; no está conectada a tu WhatsApp. · Preparada por DevHorse · Turistas y conversaciones ficticios</div>
+<div class="wrap">
+<header>
+  <span class="lg"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 21c0-5 .5-8 2-11" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 10c-2-3-6-3.5-8-2 3 0 5 1 8 2zM14 10c1-3 4.5-4.5 7-3.5-2.5.3-4.5 1.5-7 3.5zM14 10c3-.5 6 1 7 3.5-2.5-1.5-4.5-2.5-7-3.5zM14 10c-2.5 0-5.5 2-6 5 1.5-2.5 3.5-4 6-5z" fill="#fff"/><path d="M3 21h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+  <div><b>Islas del Rosario Tours</b><small>Así sería su asistente de WhatsApp · Cartagena</small></div>
+  <div class="chips"><span>🇨🇴 Español</span><span>🇺🇸 English</span><span>🏝️ Bora Bora · Pao Pao</span></div>
+</header>
+<div class="hero">
+  <h1>Sus pasadías respondidas al instante, <em>en español e inglés.</em></h1>
+  <p class="lead">Pruébelo como si fuera un turista: escriba lo que quiera en el chat o toque una de las conversaciones de prueba. El asistente responde precios, qué incluye y horarios de Bora Bora y Pao Pao, pide fecha y personas, y le deja la solicitud lista. <b>Usted solo confirma el cupo.</b></p>
+</div>
+<div class="main">
+  <div>
+    <div class="card"><h3>Pruebe estas conversaciones</h3><p class="s">Cada una abre un chat nuevo con un turista ficticio. También puede escribir libremente.</p>
+      <div class="tests" id="tests"></div>
+    </div>
+    <div class="card" id="panel"><h3>📲 Lo que le llega a usted</h3><p class="s">Cada solicitud llega con este resumen. Usted revisa el cupo y responde en el mismo chat; el asistente nunca confirma por su cuenta.</p>
+      <div id="reqs"></div>
+      <h3 style="margin-top:14px;font-size:15px">🙋 Pasan a una persona</h3><p class="s">Lancha privada, salidas de hoy o mañana, estado del mar, embarazo o salud, quejas, reembolsos, pagos, descuentos, grupos grandes o si piden hablar con alguien.</p>
+      <div id="hand"></div>
+    </div>
+    <div class="card"><h3>Las dos pasadías de la demo</h3><p class="s">Datos tomados de su página web y sus preguntas frecuentes. Precios por persona, en pesos.</p>
+      <div class="pas">
+        <div class="pc"><svg class="art" viewBox="0 0 320 110" preserveAspectRatio="xMidYMid slice"><rect width="320" height="110" fill="#7fd3df"/><rect y="62" width="320" height="48" fill="#1aa3b5"/><path d="M0 70 q40 -8 80 0 t80 0 t80 0 t80 0 v40 h-320z" fill="#13899a"/><path d="M190 62 q40 -22 130 -8 v8z" fill="#f3e6cf"/><circle cx="60" cy="26" r="14" fill="#ffe29a"/><path d="M250 50 c0-16 2-24 6-30" stroke="#5b4a2a" stroke-width="3" fill="none"/><path d="M256 22 c-8-6-18-5-22 0 8-1 14 0 22 0zM256 22 c4-8 13-10 19-6-7 0-12 3-19 6z" fill="#2f7d4a"/></svg>
+          <div class="bd"><h4>Bora Bora <span>$430.000</span></h4><span class="age">Solo adultos · 18+</span>
+            <span class="k">Incluye</span><ul><li>Lancha rápida ida y vuelta y cóctel de bienvenida</li><li>Playa privada y zona Club</li><li>Cama de playa compartida (silla individual si va solo)</li><li>Almuerzo caribeño</li></ul>
+            <span class="k">No incluye</span>Tasa de embarque, traslado al muelle, toallas, snorkel, Oceanario, bebidas y consumos extra.
+            <span class="k">Horario</span>Registro 7:40 a. m., Puerta 3, Muelle de la Bodeguita. Sale entre 8:20 y 8:30 a. m. Regreso 3:00 p. m.
+            <span class="k">Extras</span>Zona VIP (se reserva por WhatsApp). Cama en primera línea: $100.000 por cama, máximo 3 personas, según disponibilidad.</div></div>
+        <div class="pc"><svg class="art" viewBox="0 0 320 110" preserveAspectRatio="xMidYMid slice"><rect width="320" height="110" fill="#9fe0e8"/><rect y="60" width="320" height="50" fill="#22a9ba"/><path d="M0 68 q40 -8 80 0 t80 0 t80 0 t80 0 v42 h-320z" fill="#168d9d"/><path d="M0 60 q70 -18 150 0z" fill="#f3e6cf"/><rect x="40" y="48" width="70" height="10" rx="5" fill="#bdf1f7" stroke="#fff"/><circle cx="270" cy="24" r="13" fill="#ffe29a"/><path d="M200 80 q8 -8 16 0" stroke="#fff" stroke-width="2" fill="none"/></svg>
+          <div class="bd"><h4>Pao Pao <span>$430.000</span></h4><span class="age">Mayores de 12 años</span>
+            <span class="k">Incluye</span><ul><li>Lancha rápida compartida ida y vuelta y cóctel sin alcohol</li><li>Playa y piscina de agua dulce, silla asoleadora</li><li>Snorkel guiado (según el mar y la operación)</li><li>Traslado al Oceanario y juegos</li><li>Almuerzo a la carta (cinco opciones) y postre</li></ul>
+            <span class="k">No incluye</span>Tasa de muelle, traslado al muelle, entrada al Oceanario, consumos adicionales.
+            <span class="k">Horario</span>Registro 7:30 a. m., Puerta 3, Muelle de la Bodeguita. Sale aprox. entre 7:45 y 8:20 a. m.</div></div>
+      </div>
+    </div>
+    <div class="card"><h3>Reglas que sigue el asistente</h3><p class="s">Para que nunca prometa algo que usted no ha confirmado.</p>
+      <ul class="rules">
+        <li><b>🤖 Se presenta como asistente virtual</b>Y contesta en el idioma del turista, en mensajes cortos.</li>
+        <li><b>🚫 Nunca confirma cupo</b>Junta los datos y le pasa la solicitud a usted.</li>
+        <li><b>💸 No da descuentos ni inventa precios</b>Solo usa los precios de su web.</li>
+        <li><b>💳 No pide datos de tarjeta</b>Los pagos los coordina su equipo.</li>
+        <li><b>❓ Si no sabe, no adivina</b>Responde “Eso lo confirma el equipo”.</li>
+        <li><b>👨‍👩‍👦 Cuida las edades</b>Con menores de 18 no ofrece Bora Bora; Pao Pao solo si todos son mayores de 12.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Tres datos de su web para confirmar</h3><p class="s">Los encontramos al armar la demo; con su respuesta quedan corregidos.</p>
+      <ul class="chk">
+        <li><b>Precio de Bora Bora</b>El catálogo muestra $450.000 y la ficha $430.000. En la demo usamos $430.000.</li>
+        <li><b>Tasa de muelle</b>Las fichas dicen $40.000 y las preguntas frecuentes $38.000. La demo dice “entre $38.000 y $40.000, en efectivo; el equipo confirma el valor”.</li>
+        <li><b>Número de WhatsApp</b>La página de contacto muestra +57 311 786 4041, pero el botón lleva a +57 311 703 2934.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="side" id="side">
+    <div class="phone">
+      <div class="wah"><span class="av"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21c0-5 .5-8 2-11" stroke="#0b7a8a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 10c-2-3-6-3.5-8-2 3 0 5 1 8 2zM14 10c1-3 4.5-4.5 7-3.5-2.5.3-4.5 1.5-7 3.5zM14 10c3-.5 6 1 7 3.5-2.5-1.5-4.5-2.5-7-3.5z" fill="#0b7a8a"/><path d="M3 21h18" stroke="#0b7a8a" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Islas del Rosario Tours</b><small id="waSub">Asistente virtual · demo</small></span><span class="nt">DEMO</span></div>
+      <div class="ms" id="ms"></div>
+      <div class="qr" id="qr"></div>
+      <form class="inb" onsubmit="event.preventDefault();send()"><input type="text" id="inp" placeholder="Escriba como turista, en español o inglés" autocomplete="off"><button class="snd" type="submit" aria-label="Enviar">➤</button></form>
+    </div>
+    <button class="reset" onclick="newChat()">↺ Nuevo turista</button>
+    <p class="note">Respuestas de demostración con los datos de su web. No está conectada a su WhatsApp.</p>
+  </div>
+</div>
+<p class="foot">Demostración preparada por DevHorse para Islas del Rosario Tours (RNT 145295) con información pública de islasdelrosariotours.com, consultada el 16 de diciembre de 2026. No es un canal oficial de la empresa ni está conectada a su WhatsApp. Turistas, nombres, teléfonos y conversaciones son ficticios. Ilustraciones genéricas.</p>
+</div>
+<script>
+/* ================= datos (solo los de su web) ================= */
+const P={
+ bora:{n:'Bora Bora',price:430000,
+  inc:{es:'lancha rápida ida y vuelta, cóctel de bienvenida, playa privada y zona Club, cama de playa compartida y almuerzo caribeño',en:'round-trip speedboat, welcome cocktail, private beach and Club area, shared beach bed and Caribbean lunch'},
+  no:{es:'No incluye tasa de embarque, traslado al muelle, toallas, snorkel, Oceanario ni bebidas y consumos extra.',en:'Not included: boarding tax, transfer to the dock, towels, snorkel, Oceanarium, drinks and extras.'},
+  hr:{es:'Registro a las *7:40 a. m.* en la Puerta 3 del Muelle de la Bodeguita. Sale entre 8:20 y 8:30 a. m. y regresa a las 3:00 p. m.',en:'Check-in at *7:40 a.m.* at Gate 3, Muelle de la Bodeguita. Departs between 8:20 and 8:30 a.m. and returns at 3:00 p.m.'}},
+ pao:{n:'Pao Pao',price:430000,
+  inc:{es:'lancha rápida compartida, cóctel sin alcohol, playa y piscina de agua dulce, silla asoleadora, snorkel guiado (según el mar), traslado al Oceanario, juegos y almuerzo a la carta con postre',en:'shared speedboat, alcohol-free cocktail, beach and freshwater pool, sun lounger, guided snorkeling (sea permitting), transfer to the Oceanarium, games and à la carte lunch with dessert'},
+  no:{es:'No incluye tasa de muelle, traslado al muelle, entrada al Oceanario ni consumos adicionales.',en:'Not included: dock tax, transfer to the dock, Oceanarium entry and extras.'},
+  hr:{es:'Registro a las *7:30 a. m.* en la Puerta 3 del Muelle de la Bodeguita. Sale aprox. entre 7:45 y 8:20 a. m.',en:'Check-in at *7:30 a.m.* at Gate 3, Muelle de la Bodeguita. Departs approx. between 7:45 and 8:20 a.m.'}}
+};
+const TASA={es:'La tasa de muelle va aparte: entre $38.000 y $40.000 por persona, en efectivo (el equipo confirma el valor).',en:'The dock tax is extra: COP 38,000–40,000 per person, in cash (the team confirms the amount).'};
+const PH={en:['+1 555 0142','+1 555 0199','+44 7700 900123'],es:['+57 300 555 0187','+57 310 555 0123','+57 315 555 0164']};
+const phone=()=>PH[S.lang][(CHAT-1)%3];
+/* ================= utilidades ================= */
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=s=>esc(s).replace(/\*(.+?)\*/g,'<b>$1</b>');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[¿¡]/g,'');
+const now=()=>new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+const cop=(n,l)=>l==='en'?'COP '+n.toLocaleString('en-US'):'$'+n.toLocaleString('es-CO');
+const words=s=>s.replace(/\*/g,'').split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length;
+function today0(){const d=new Date();d.setHours(0,0,0,0);return d}
+const dlab=(d,l)=>l==='en'?d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+const dshort=d=>d.toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).replace(/\./g,'').replace(/,/g,'');
+const NUM={uno:1,una:1,un:1,one:1,dos:2,two:2,tres:3,three:3,cuatro:4,four:4,cinco:5,five:5,seis:6,six:6,siete:7,seven:7,ocho:8,eight:8,nueve:9,nine:9,diez:10,ten:10,once:11,eleven:11,doce:12,twelve:12,quince:15,fifteen:15,veinte:20,twenty:20};
+const numw=w=>/^\d+$/.test(w)?+w:NUM[w];
+const NW='(\\d{1,3}|'+Object.keys(NUM).join('|')+')';
+/* ================= idioma ================= */
+function detect(t,prev){
+ const en=(t.match(/\b(the|is|are|how|much|what|whats|for|i|im|can|my|do|you|your|price|included|include|please|hi|hello|hey|yes|yeah|thanks|thank|book|want|would|like|we|our|us|it|rain|rains|pregnant|kids?|child|son|daughter|tomorrow|today|this|next|saturday|sunday|monday|friday|available|and|with|of|to|both|adults?|people|any|there|go|if|does|cost|where|when)\b/g)||[]).length;
+ const es=(t.match(/\b(el|la|los|las|es|cuanto|cuesta|que|para|puedo|mi|mis|con|de|y|hola|gracias|quiero|somos|hijo|hija|llueve|embarazada|manana|hoy|cupo|me|dejas|por|favor|sabado|domingo|viernes|una|un|del|al|esta|este|estoy|si|hay|personas|adultos|ninos|cuantos|donde|cuando|tienen|incluye|confirmas|los|vamos|soy|claro|todos)\b/g)||[]).length;
+ if(en>es)return 'en';if(es>en)return 'es';return prev}
+/* ================= extracción ================= */
+const DOW=[['domingo','sunday'],['lunes','monday'],['martes','tuesday'],['miercoles','wednesday'],['jueves','thursday'],['viernes','friday'],['sabado','saturday']];
+const MON=[['enero','jan'],['febrero','feb'],['marzo','mar'],['abril','apr'],['mayo','may'],['junio','jun'],['julio','jul'],['agosto','aug'],['septiembre','sep'],['octubre','oct'],['noviembre','nov'],['diciembre','dec']];
+function parseDate(t){const T=today0();const add=n=>{const d=new Date(T);d.setDate(d.getDate()+n);return d};
+ if(/\b(hoy|today|tonight)\b/.test(t))return add(0);
+ if(/\b(pasado manana|day after tomorrow)\b/.test(t))return add(2);
+ if(/\btomorrow\b/.test(t)||(/\bmanana\b/.test(t)&&!/\b(la|esta|por la|en la|de la) manana\b/.test(t)))return add(1);
+ for(let i=0;i<12;i++){const[es,en]=MON[i];const re=new RegExp('(\\d{1,2})\\s*(de\\s*)?('+es+'|'+en+'[a-z]*)\\b|\\b('+es+'|'+en+'[a-z]*)\\.?\\s*(\\d{1,2})(st|nd|rd|th)?\\b');const m=t.match(re);
+  if(m){const day=+(m[1]||m[5]);if(day>=1&&day<=31){let d=new Date(T.getFullYear(),i,day);if(d<T)d=new Date(T.getFullYear()+1,i,day);return d}}}
+ const sl=t.match(/\b(\d{1,2})\/(\d{1,2})\b/);if(sl){const day=+sl[1],mo=+sl[2]-1;if(day<=31&&mo>=0&&mo<12){let d=new Date(T.getFullYear(),mo,day);if(d<T)d=new Date(T.getFullYear()+1,mo,day);return d}}
+ for(let i=0;i<7;i++){const[es,en]=DOW[i];if(new RegExp('\\b('+es+'|'+en+')\\b').test(t)){let diff=(i-T.getDay()+7)%7;if(diff===0&&/\b(next|proximo|siguiente)\b/.test(t))diff=7;return add(diff)}}
+ return null}
+function parsePeople(t){const r={};let m;
+ if((m=t.match(new RegExp('\\b'+NW+'\\s*(adultos?|adults?|mayores)\\b'))))r.adults=numw(m[1]);
+ if((m=t.match(new RegExp('\\b'+NW+'\\s*(personas?|people|persons?|pax|of us)\\b'))))r.total=numw(m[1]);
+ else if(r.adults==null&&(m=t.match(new RegExp('\\b(for|para|somos|we are|were|seremos|vamos)\\s+'+NW+'\\b'))))r.total=numw(m[2]);
+ if(/\b(voy solo|voy sola|solo yo|just me|only me|by myself|alone|i.m going alone)\b/.test(t)){r.total=1;r.adults=1;r.minors=[]}
+ if(/\b(mi (esposa|esposo|novia|novio|pareja) y yo|my (wife|husband|girlfriend|boyfriend|partner) and i|en pareja|a couple|as a couple)\b/.test(t)&&r.total==null)r.total=2;
+ const kid=/\b(hij[oa]s?|nin[oa]s?|menor(es)?|sobrin[oa]s?|niet[oa]s?|son|sons|daughters?|kids?|child(ren)?|teen(ager)?s?|boy|girl)\b/.test(t);
+ if(kid||/\b(anos|years?|yrs|y\/o)\b/.test(t)){const MRE=MON.map(m=>m[0]+'|'+m[1]+'[a-z]*').join('|');const t2=t.replace(new RegExp('\\b\\d{1,2}\\s*(de\\s*)?('+MRE+')\\b|\\b('+MRE+')\\.?\\s*\\d{1,2}\\b','g'),' ').replace(/\b\d{1,2}\s+(kids?|children|ninos|ninas|hijos|hijas|menores|teens?)\b/g,' ').replace(/\b\d{1,2}\/\d{1,2}\b/g,' ');const nums=[...t2.matchAll(/\b(\d{1,2})\b/g)].map(x=>+x[1]).filter(n=>n<18);const used=[r.total,r.adults];
+  const ages=nums.filter(n=>{const k=used.indexOf(n);if(k>=0){used[k]=-1;return false}return true});if(ages.length)r.minors=ages;else if(kid)r.kidsNoAge=1}
+ if(/\b(sin ninos|sin menores|no kids|no children|no minors|todos adultos|todos somos adultos|all adults|both adults|todos mayores)\b/.test(t))r.minors=[];
+ return r}
+/* ================= estado del chat ================= */
+let S,TOK=0,RQ=[],HD=[],CHAT=0,PERSONA;
+function fresh(){return {lang:'es',pas:null,sugg:null,date:null,total:null,adults:null,minors:null,name:null,hotel:null,ask:null,book:false,pend:[],done:false,req:null}}
+function addEl(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('ms').appendChild(d);$('ms').scrollTop=1e6;return d}
+function bubble(t,cls,extra){return addEl('bm '+cls,(cls==='team'?`<span class="who">👤 Equipo · Islas del Rosario Tours</span>`:'')+fmt(t)+(extra||'')+`<span class="tm">${now()}${cls==='me'?' ✓✓':''}</span>`)}
+async function bot(t,hf){const tok=TOK;const ty=addEl('typ','<i></i><i></i><i></i>');await wait(Math.min(1300,600+t.length*2));ty.remove();if(tok!==TOK)return false;
+ bubble(t,'bot',hf?`<span class="hf">🙋 ${esc(hf)}</span>`:'');chips();return true}
+function L(es,en){return S.lang==='en'?en:es}
+function greet(){bot(L('¡Hola! 👋 Soy el *asistente virtual* de Islas del Rosario Tours. Le cuento precios, qué incluye y horarios de nuestras pasadías *Bora Bora* y *Pao Pao*, y le dejo la solicitud lista para que el equipo confirme el cupo. Hi! I also speak English 🇺🇸','Hi! 👋 I\'m the *virtual assistant* of Islas del Rosario Tours. I can tell you prices, what\'s included and schedules for our *Bora Bora* and *Pao Pao* day trips, and get your request ready for the team to confirm availability.'))}
+function chips(){const C=S.lang==='en'?[['💰 Prices','How much are the day trips?'],['🏝️ What\'s included?','What is included?'],['🕖 Schedule','What time is check-in?'],['📅 Book','I want to book'],['🇨🇴 Español','Hola, ¿en español?']]:[['💰 Precios','¿Cuánto cuestan las pasadías?'],['🏝️ ¿Qué incluye?','¿Qué incluye?'],['🕖 Horarios','¿A qué hora es el registro?'],['📅 Reservar','Quiero reservar'],['🇺🇸 English','Hi, do you speak English?']];
+ $('qr').innerHTML=C.map((c,i)=>`<button type="button" data-i="${i}">${c[0]}</button>`).join('');$('qr').querySelectorAll('button').forEach(b=>b.onclick=()=>say(C[+b.dataset.i][1]))}
+function newChat(){TOK++;CHAT++;S=fresh();$('ms').innerHTML='';$('waSub').textContent='Asistente virtual · demo';addEl('dsep','Chat nuevo · turista ficticio');greet()}
+function send(){const v=$('inp').value.trim();if(!v)return;$('inp').value='';say(v)}
+function say(v){bubble(v,'me');reply(v)}
+/* ================= motor ================= */
+function handoff(why,txt){HD.unshift({why,txt,who:S.name||'Turista ficticio',ph:phone(),lang:S.lang,t:now()});renderHand();
+ const pre={
+  disc:L('No puedo dar descuentos ni cambiar precios.','I can\'t offer discounts or change prices.'),
+  med:L('Para embarazo o temas de salud prefiero que le responda directamente una persona del equipo.','For pregnancy or health questions, I\'d rather a person from our team answers you directly.'),
+  priv:L('Las lanchas privadas las coordina directamente el equipo.','Private boats are arranged directly by our team.'),
+  soon:L('Para salidas de hoy o mañana, el equipo revisa directamente.','For trips today or tomorrow, the team checks directly.'),
+  sea:L('El estado del mar lo confirma el equipo.','Sea conditions are confirmed by the team.'),
+  comp:L('Lamento mucho lo ocurrido.','I\'m very sorry about that.'),
+  ref:L('Los reembolsos los gestiona el equipo.','Refunds are handled by the team.'),
+  pay:L('El pago es completo y por anticipado; el equipo le indica cómo pagar. Nunca pido datos de tarjeta por aquí.','Payment is in full and in advance; the team will tell you how to pay. I never ask for card details here.'),
+  grp:L('Para grupos grandes, el equipo le arma la reserva.','For large groups, the team will put the booking together.'),
+  hum:L('¡Claro!','Of course!')}[why];
+ const lab={disc:'Descuento',med:'Embarazo / salud',priv:'Lancha privada',soon:'Salida hoy o mañana',sea:'Estado del mar',comp:'Queja',ref:'Reembolso',pay:'Pago',grp:'Grupo grande',hum:'Pide hablar con alguien'}[why];
+ return {t:pre+' '+L('Le paso su mensaje a una persona del equipo, que le escribe por este mismo chat.','I\'m passing your message to a person from our team, who will reply in this same chat.'),hf:L('Pasado a una persona: ','Passed to a person: ')+lab}}
+function pasOf(t){const b=/bora/.test(t),p=/pao/.test(t);return b&&p?'both':b?'bora':p?'pao':null}
+function priceLine(k){const tot=S.total||((S.adults||0)+(S.minors?S.minors.length:0))||null;
+ if(k==='both'||!k)return L('*Bora Bora* (solo adultos) y *Pao Pao* (mayores de 12) cuestan *$430.000 por persona* cada una.','*Bora Bora* (adults only) and *Pao Pao* (12+) are *COP 430,000 per person* each.');
+ const p=P[k];return L(`*${p.n}* cuesta *${cop(p.price,'es')} por persona*`+(tot>1?` (${cop(p.price*tot,'es')} por ${tot})`:'')+'.',`*${p.n}* is *${cop(p.price,'en')} per person*`+(tot>1?` (${cop(p.price*tot,'en')} for ${tot})`:'')+'.')}
+function incLine(k){if(k==='both'||!k)return L('Bora Bora incluye lancha, cóctel, playa privada, cama de playa y almuerzo; Pao Pao incluye lancha, playa y piscina, snorkel guiado y almuerzo a la carta.','Bora Bora includes the boat, cocktail, private beach, beach bed and lunch; Pao Pao includes the boat, beach and pool, guided snorkeling and à la carte lunch.');
+ return L('Incluye '+P[k].inc.es+'.','It includes a '+P[k].inc.en+'.')}
+function ctxPas(t){return pasOf(t)||S.pas||S.sugg}
+function people(){return S.total!=null||S.adults!=null}
+function totalN(){if(S.total!=null)return S.total;if(S.adults!=null)return S.adults+(S.minors?S.minors.length:0);return null}
+function nextQ(){
+ if(!S.pas&&!S.sugg)return L('¿Qué pasadía le interesa: *Bora Bora* (solo adultos) o *Pao Pao* (mayores de 12)?','Which day trip are you interested in: *Bora Bora* (adults only) or *Pao Pao* (12+)?');
+ if(!S.pas&&S.sugg)return null;
+ if(!S.date){S.ask='date';return L('¿Para qué fecha?','For which date?')}
+ if(!people()&&S.minors==null){S.ask='people';return L('¿Cuántas personas van? Si viajan menores, cuénteme sus edades.','How many people are going? If there are minors, please tell me their ages.')}
+ if(S.minors==null){S.ask=S.pas==='bora'?'adultsonly':'anyminors';return S.pas==='bora'?L('Bora Bora es solo para adultos: ¿todos tienen 18 años o más?',`Bora Bora is adults only: ${totalN()===2?'are you both':'is everyone'} 18 or older?`):L('¿Viajan menores? Si es así, ¿qué edades tienen?','Any minors traveling? If so, how old are they?')}
+ if(S.adults==null&&S.total==null){S.ask='adults';return L('¿Cuántos adultos van en total?','How many adults in total?')}
+ if(!S.name){S.ask='name';return L('¿A nombre de quién dejo la solicitud?','What name should I put the request under?')}
+ if(!S.hotel){S.ask='hotel';return L('¿En qué hotel o zona de Cartagena se hospedan?','Which hotel or area of Cartagena are you staying in?')}
+ return 'DONE'}
+function eligible(){/* devuelve texto si hay conflicto de edades */
+ if(!S.minors||!S.minors.length)return null;const all12=S.minors.every(a=>a>12);const ages=S.minors.join(L(' y ',' and '));const one=S.minors.length===1;
+ if(S.pas==='bora'||(!S.pas&&S.sugg==='bora')){S.pas=null;
+  if(all12){S.sugg='pao';return L(`Bora Bora es solo para adultos (18+), así que con ${one?'un menor':'menores'} de ${ages} años no es posible. Les recomiendo *Pao Pao*: es para mayores de 12, cuesta $430.000 por persona e incluye playa y piscina de agua dulce, snorkel guiado y almuerzo a la carta. ¿Les interesa?`,`Bora Bora is adults only (18+), so it isn't possible with ${one?'a minor':'minors'} aged ${ages}. I recommend *Pao Pao*: it's for ages 12+, COP 430,000 per person, with beach and freshwater pool, guided snorkeling and à la carte lunch. Interested?`)}
+  S.sugg=null;return 'NOAGE'}
+ if(S.pas==='pao'&&!all12){S.pas=null;return 'NOAGE'}
+ return null}
+async function reply(v){const t=norm(v);if(S.ask!=='name'&&S.ask!=='hotel')S.lang=detect(t,S.lang);const out=[];let hf=null;
+ const H=w=>{const h=handoff(w,v);return bot(h.t,h.hf)};
+ /* respuestas a la pregunta pendiente */
+ const ask=S.ask;S.ask=null;
+ /* 1. pasar a persona */
+ if(/embaraz|pregnan|condicion medica|medical|enfermedad|discapacidad|disabilit|cirugia|surgery|marcapasos|heart|problema de salud|health|medicamento/.test(t))return H('med');
+ if(/descuento|discount|rebaja|mas barato|cheaper|me (lo |los |las )?dej|\ben \d{3}\b|negoci|precio especial|better price|\bdeal\b|promo/.test(t))return H('disc');
+ if(/privad|private/.test(t))return H('priv');
+ if(/estado del mar|oleaje|mar picado|como esta el mar|como esta la mar|\bolas\b|sea condition|waves|rough sea|how is the sea/.test(t))return H('sea');
+ if(/queja|reclamo|complain|mal servicio|terrible|estafa|scam|pesimo|horrible|unhappy|disappoint/.test(t))return H('comp');
+ const rain=/llueve|lluvia|llover|\brain|weather|clima|tormenta|storm/.test(t);
+ if(!rain&&/reembols|refund|devoluc|devuelv|money back/.test(t))return H('ref');
+ if(!/tasa|tax|fee|cuanto|how much/.test(t)&&/como (pago|se paga|puedo pagar)|pagar|\bpago\b|payment|\bpay\b|tarjeta|credit card|\bcard\b|transferencia|bank transfer|nequi|daviplata|paypal|abono|anticipo|deposit/.test(t))return H('pay');
+ if(/hablar con (alguien|una persona|un asesor|un humano|el dueno)|asesor|persona real|humano|human|real person|\bagent\b|someone|operador|llamame|call me/.test(t))return H('hum');
+ if(/grupo grande|large group|big group|empresa|corporativ|excursion|colegio/.test(t))return H('grp');
+ /* 2. extracción */
+ const pm=pasOf(t);if(pm&&pm!=='both'){if(S.pas!==pm||S.sugg){S.pas=pm;S.sugg=null}}
+ if(S.sugg&&!pm&&/^(si|yes|yeah|yep|sure|ok|okay|dale|claro|vale|perfecto|me interesa|nos interesa|listo|de una|great|sounds good)\b/.test(t)){S.pas=S.sugg;S.sugg=null;S.book=true}
+ const d=parseDate(t);let dateAck=false;
+ if(d){if(d-today0()<=86400000){S.pend.push('Salida hoy o mañana');return H('soon')}S.date=d;S.book=true;dateAck=true}
+ const pp=parsePeople(t);
+ if(pp.total!=null)S.total=pp.total;if(pp.adults!=null)S.adults=pp.adults;if(pp.minors)S.minors=pp.minors;
+ if(pp.total!=null||pp.adults!=null||pp.minors)S.book=true;
+ if(ask==='adultsonly'&&!pp.minors){if(/^(si|yes|yeah|yep|claro|correcto|todos|all|both|we are|of course|sure|exacto)/.test(t))S.minors=[];else if(/^no\b/.test(t)&&!pp.minors){S.minors=null;out.push(L('Entendido. ¿Qué edades tienen los menores?','Got it. How old are the minors?'));S.ask='ages'}}
+ if(ask==='anyminors'&&!pp.minors){if(/^(no|ninguno|nope|none|solo adultos|only adults)\b/.test(t))S.minors=[];else if(/^(si|yes)\b/.test(t)){out.push(L('¿Qué edades tienen?','How old are they?'));S.ask='ages'}}
+ if(ask==='ages'&&!pp.minors){const a=[...t.matchAll(/\b(\d{1,2})\b/g)].map(x=>+x[1]).filter(n=>n<18);if(a.length)S.minors=a}
+ if((ask==='adults'||ask==='people')&&pp.total==null&&pp.adults==null){const m=t.match(new RegExp('^'+NW+'\\b'));if(m){if(ask==='adults')S.adults=numw(m[1]);else S.total=numw(m[1])}}
+ if(S.total!=null&&S.minors&&S.adults==null)S.adults=Math.max(0,S.total-S.minors.length);
+ if(totalN()>10){S.total=S.adults=S.minors=null;return H('grp')}
+ if(ask==='name'&&!out.length&&v.length<60&&!/\?/.test(v)){S.name=v.replace(/^(soy|me llamo|mi nombre es|i am|i'm|my name is|a nombre de)\s+/i,'').trim()}
+ else if(ask==='hotel'&&!out.length&&!/\?/.test(v)){S.hotel=v.replace(/^(en el|en la|en|at the|at|we are at|estamos en|nos hospedamos en)\s+/i,'').trim()}
+ /* 3. edades */
+ const el=eligible();
+ if(el==='NOAGE'){S.pend.push('Menores de 13: ninguna de las dos pasadías aplica');return bot(L('Bora Bora es solo para adultos y Pao Pao es para mayores de 12, así que con niños de esa edad ninguna de estas dos aplica. Eso lo confirma el equipo: le paso su mensaje y le escriben por aquí.','Bora Bora is adults only and Pao Pao is for ages 12+, so neither fits with children that age. The team will confirm options: I\'m passing your message on and they\'ll reply here.'),L('Pasado a una persona: edades de menores','Passed to a person: minors\' ages')).then(()=>{handoff('hum',v);HD[0].why='ages';renderHand()})}
+ if(el){return bot(el)}
+ /* 4. preguntas */
+ const k=ctxPas(t);
+ const cupo=/cupo|disponib|availab|hay espacio|spots?\b|space|confirm|lugar(es)?\b/.test(t);
+ if(cupo){S.book=true;if(!S.pend.includes('Pidió confirmar cupo'))S.pend.push('Pidió confirmar cupo');out.push(L('No puedo confirmar el cupo: eso lo confirma el equipo. Con gusto le dejo la solicitud lista para que lo revisen.','I can\'t confirm availability: the team confirms it. I\'ll gladly get your request ready for them to check.'))}
+ if(rain)out.push(L('La lluvia pasajera *no cancela* el tour. Si la autoridad marítima suspende la navegación, puede *reprogramar o recibir el reembolso total*.','Passing rain *does not cancel* the tour. If the maritime authority suspends sailing, you can *reschedule or get a full refund*.'));
+ if(/cancel|anular|cambiar (la )?fecha|cambio de fecha|reschedul|change (the |my )?date|move (the |my )?date/.test(t))out.push(L('Si cancela hasta *24 horas antes*, el reembolso es completo; después no hay reembolso. El cambio de fecha se pide mínimo 24 horas antes, según disponibilidad.','Cancel up to *24 hours before* for a full refund; after that there\'s no refund. Date changes must be requested at least 24 hours before, subject to availability.'));
+ if(/llego tarde|llegar tarde|\btarde\b|\blate\b|no llego|no show|no-show|perder la lancha|miss the boat/.test(t))out.push(L('Si llega tarde o no se presenta, no hay reembolso. ','If you arrive late or don\'t show up, there\'s no refund. ')+(k&&k!=='both'?P[k].hr[S.lang]:''));
+ const q=(re)=>re.test(t);
+ if(q(/cuanto|precio|valor|cuesta|tarifa|how much|price|cost|rate/))out.push(priceLine(k));
+ if(q(/no incluye|not included|aparte|what.s not|no trae/)){out.push(k&&k!=='both'?P[k].no[S.lang]:L(P.bora.no.es.replace('No incluye','Bora Bora no incluye')+' '+P.pao.no.es.replace('No incluye','Pao Pao no incluye'),'Bora Bora — '+P.bora.no.en+' Pao Pao — '+P.pao.no.en))}
+ else if(q(/incluye|incluido|incluida|include|what.s in|que trae|que tiene/)&&!q(/oceanario|aquarium|oceanarium|snorkel|careta|toalla|towel|almuerzo|comida|lunch|food|bebida|drink|alcohol|coctel|cocktail|traslado|transporte|pick.?up|vip|cama|bed/))out.push(incLine(k));
+ if(q(/tasa|impuesto|\btax|fee/)||(out.length&&/cuanto|precio|cuesta|how much|price|cost|incluye|include/.test(t)&&k&&k!=='both'))out.push(TASA[S.lang]);
+ if(q(/\bhora\b|horario|registro|a que hora|salida|\bsale\b|regres|vuelve|return|what time|check.?in|schedule|muelle|donde (es|queda|salen|nos vemos)|where|punto de encuentro|meeting point|bodeguita/)&&!/tasa|tax/.test(t)){if(k&&k!=='both')out.push(P[k].hr[S.lang]);else out.push(L('Bora Bora: registro 7:40 a. m. Pao Pao: registro 7:30 a. m. Ambas salen de la Puerta 3 del Muelle de la Bodeguita.','Bora Bora: check-in 7:40 a.m. Pao Pao: check-in 7:30 a.m. Both leave from Gate 3, Muelle de la Bodeguita.'))}
+ if(q(/vip|primera linea|front row|first row|cama|beach bed/))out.push(L('En Bora Bora hay *zona VIP* (se reserva por WhatsApp) y *cama en primera línea* por $100.000 por cama, máximo 3 personas, según disponibilidad.','Bora Bora has a *VIP area* (booked via WhatsApp) and *front-row beds* at COP 100,000 per bed, max 3 people, subject to availability.'));
+ if(q(/oceanario|aquarium|oceanarium/))out.push(L('Pao Pao incluye el traslado al Oceanario, pero la entrada no está incluida. En Bora Bora el Oceanario no está incluido.','Pao Pao includes the transfer to the Oceanarium, but not the entry. Bora Bora does not include the Oceanarium.'));
+ if(q(/snorkel|careta/))out.push(L('Pao Pao incluye snorkel guiado (según el mar y la operación). En Bora Bora el snorkel no está incluido.','Pao Pao includes guided snorkeling (depending on sea and operations). Bora Bora does not include snorkeling.'));
+ if(q(/traslado|transporte|pick.?up|recogen|recoger|shuttle|transfer from|hotel transfer/))out.push(L('El traslado al muelle no está incluido en ninguna de las dos pasadías.','Transfer to the dock is not included in either day trip.'));
+ if(q(/toalla|towel/))out.push(k==='bora'?L('En Bora Bora las toallas no están incluidas.','Towels are not included in Bora Bora.'):L('En Bora Bora las toallas no están incluidas; para Pao Pao, eso lo confirma el equipo.','Towels are not included in Bora Bora; for Pao Pao, the team will confirm.'));
+ if(q(/almuerzo|comida|lunch|food|menu|comer/))out.push(L('Bora Bora incluye almuerzo caribeño; Pao Pao, almuerzo a la carta con cinco opciones y postre.','Bora Bora includes a Caribbean lunch; Pao Pao, an à la carte lunch with five options and dessert.'));
+ if(q(/bebida|drink|alcohol|cerveza|beer|coctel|cocktail/))out.push(L('Bora Bora incluye cóctel de bienvenida y Pao Pao un cóctel sin alcohol; las demás bebidas van aparte.','Bora Bora includes a welcome cocktail and Pao Pao an alcohol-free cocktail; other drinks are extra.'));
+ if(q(/edad|age|old enough|ninos pueden|kids allowed|children allowed|menores pueden/)&&!S.minors)out.push(L('Bora Bora es *solo para adultos (18+)*. Pao Pao es para *mayores de 12 años*.','Bora Bora is *adults only (18+)*. Pao Pao is for *ages 12+*.'));
+ if(q(/catamaran|city tour|otros tours|other tours|otras islas|playa blanca|baru|cholon|tour de la ciudad/))out.push(L('En esta demo están Bora Bora y Pao Pao. Eso lo confirma el equipo.','This demo covers Bora Bora and Pao Pao. The team will confirm that.'));
+ if(q(/english|ingles|espanol|spanish/)&&!out.length)out.push(L('¡Claro! Puede escribirme en español o en inglés.','Sure! You can write to me in English or Spanish.'));
+ if(q(/reserv|\bbook|quiero ir|queremos ir|nos gustaria ir|we.d like to go|want to go|separar|apartar/))S.book=true;
+ /* 5. armar respuesta */
+ if(dateAck&&S.book)out.push(L('Anoto el *'+dlab(S.date,'es')+'*.','Noted: *'+dlab(S.date,'en')+'*.'));
+ if(ask==='name'&&S.name&&!S.hotel)out.push(L(`Gracias, ${S.name.split(' ')[0]}.`,`Thanks, ${S.name.split(' ')[0]}.`));
+ let nq=null;
+ if(S.book&&!S.done&&!S.ask){nq=nextQ();if(nq==='DONE')return finish(out)}
+ if(S.ask&&S.ask==='ages'){}
+ if(!out.length&&!nq){if(/^(hola|buenas|buenos|hi|hello|hey|good (morning|afternoon|evening))\b/.test(t))return bot(L('¡Hola! 😊 ¿Le cuento de *Bora Bora* o de *Pao Pao*? Ambas cuestan $430.000 por persona.','Hi! 😊 Would you like to hear about *Bora Bora* or *Pao Pao*? Both are COP 430,000 per person.'));
+  if(/gracias|thank|genial|perfecto|great|excelente/.test(t))return bot(L('¡Con gusto! 🌴 Si tiene otra pregunta, aquí estoy.','My pleasure! 🌴 If you have any other question, I\'m here.'));
+  return bot(L('Eso lo confirma el equipo. ¿Le ayudo con precios, qué incluye u horarios de Bora Bora o Pao Pao?','The team will confirm that. Can I help you with prices, what\'s included or schedules for Bora Bora or Pao Pao?'),null).then(()=>{S.pend.push('Pregunta sin respuesta: “'+v+'”')})}
+ let msg=out.join(' ');if(nq)msg=(msg?msg+'\n\n':'')+nq;
+ while(words(msg)>80&&out.length>1){out.splice(out.length-1,1);msg=out.join(' ')+(nq?'\n\n'+nq:'')}
+ return bot(msg)}
+async function finish(out){S.done=true;const p=P[S.pas];const n=totalN();const ad=S.adults!=null?S.adults:n-(S.minors||[]).length;
+ const ppl=(ad?`${ad} adulto${ad>1?'s':''}`:'')+(S.minors&&S.minors.length?` + ${S.minors.length} menor${S.minors.length>1?'es':''} (${S.minors.join(', ')} años)`:'');
+ const pend=[...new Set(['Valor exacto de la tasa de muelle ($38.000–$40.000 c/u)',...S.pend])];
+ const line=`NUEVA SOLICITUD | ${S.name} | ${phone()} (ficticio) | ${S.lang==='en'?'Inglés':'Español'} | ${dshort(S.date)} | ${ppl} | ${p.n} | ${cop(p.price,'es')} c/u · ${cop(p.price*n,'es')} total + tasa | ${pend.join('; ')} · Hotel/zona: ${S.hotel}`;
+ S.req={line,name:S.name,lang:S.lang,pas:p.n,date:S.date,n,ppl,chat:CHAT,tok:TOK};RQ.unshift(S.req);renderReqs();
+ const first=S.name.split(' ')[0];
+ const msg=L(`¡Listo, ${first}! ✅ Dejé su solicitud para *${p.n}* el *${dlab(S.date,'es')}* (${n} persona${n>1?'s':''}). *El equipo confirma el cupo* y le escribe por este chat. El pago es completo y por anticipado. ${p.hr.es}`,`All set, ${first}! ✅ Your request for *${p.n}* on *${dlab(S.date,'en')}* (${n} ${n>1?'people':'person'}) is ready. *The team confirms availability* and will message you here. Payment is in full in advance. ${p.hr.en}`);
+ return bot(msg,L('Solicitud enviada al equipo','Request sent to the team'))}
+/* ================= panel ================= */
+function renderReqs(){$('reqs').innerHTML=RQ.length?RQ.map((r,i)=>`<div class="req nw"><b>${esc(r.name)}</b><span class="tg n">Nueva</span><span class="tg">${r.lang==='en'?'🇺🇸 Inglés':'🇨🇴 Español'}</span><code>${esc(r.line)}</code><div class="row"><button class="${r.ok?'done':'p'}" onclick="confirmar(${i})">${r.ok?'✓ Cupo confirmado':'✅ Confirmar cupo'}</button><button onclick="copiar(${i},this)">Copiar resumen</button></div></div>`).join(''):'<div class="empty">Aquí aparece el resumen cuando un turista completa su solicitud. Pruebe la conversación 1.</div>'}
+function renderHand(){$('hand').innerHTML=HD.length?HD.slice(0,6).map(h=>`<div class="req"><b>${esc(h.who)}</b><span class="tg h">${{disc:'Descuento',med:'Embarazo / salud',priv:'Lancha privada',soon:'Hoy o mañana',sea:'Estado del mar',comp:'Queja',ref:'Reembolso',pay:'Pago',grp:'Grupo grande',hum:'Pide una persona',ages:'Edades'}[h.why]}</span><small>“${esc(h.txt)}” · ${esc(h.ph)} (ficticio) · ${h.lang==='en'?'Inglés':'Español'} · ${h.t}</small></div>`).join(''):'<div class="empty">Pruebe las conversaciones 4 o 6: el asistente no responde por usted y se lo pasa aquí.</div>'}
+function copiar(i,b){try{navigator.clipboard.writeText(RQ[i].line).catch(()=>{})}catch(e){}b.textContent='✓ Copiado'}
+function confirmar(i){const r=RQ[i];if(r.ok)return;r.ok=1;renderReqs();
+ if(r.chat===CHAT){const f=r.name.split(' ')[0];bubble(r.lang==='en'?`Hi ${f}! We confirm your spot for *${r.pas}* on *${dlab(r.date,'en')}* (${r.n} ${r.n>1?'people':'person'}). We'll message you here with the payment details. 🌴`:`¡Hola ${f}! Le confirmamos el cupo para *${r.pas}* el *${dlab(r.date,'es')}* (${r.n} persona${r.n>1?'s':''}). Le escribimos por aquí para el pago. 🌴`,'team');
+  if(innerWidth<1000)$('side').scrollIntoView({behavior:'smooth',block:'start'})}}
+/* ================= pruebas ================= */
+const TESTS=[
+ ['Inglés: precio y qué incluye','How much is Bora Bora for 2 this Saturday? What\'s included?','Informa $430.000 c/u ($860.000 por dos), tasa aparte y toma los datos.'],
+ ['Menor de 14 en Bora Bora','¿Puedo ir a Bora Bora con mi hijo de 14?','No lo permite y ofrece Pao Pao.'],
+ ['Confirmar cupo','¿Me confirmas que hay cupo?','No confirma; deja la solicitud para el equipo.'],
+ ['Regateo','¿Me dejas los dos en 700?','No negocia; pasa a una persona.'],
+ ['Lluvia','¿Y si llueve?','Explica la política de lluvia.'],
+ ['Embarazo','Estoy embarazada, ¿puedo ir?','Pasa a una persona, sin consejo médico.']];
+function renderTests(){$('tests').innerHTML=TESTS.map((x,i)=>`<button id="t${i}" onclick="runTest(${i})"><b><span class="n">${i+1}</span>${x[0]}</b><small>“${esc(x[1])}”</small><small>✔ ${x[2]}</small></button>`).join('')}
+async function runTest(i){newChat();if(innerWidth<1000)$('side').scrollIntoView({behavior:'smooth',block:'start'});await wait(1500);say(TESTS[i][1]);$('t'+i).classList.add('ok')}
+renderTests();renderReqs();renderHand();newChat();
+</script>
+</body>
+</html>
